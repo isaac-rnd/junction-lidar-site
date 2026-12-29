@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowRight,ArrowUpRight,BookOpen,Github,Play,Pause,CarFront,PersonStanding,Bike,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
+import {ArrowRight,ArrowUpRight,BookOpen,Play,Pause,CarFront,PersonStanding,Bike,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
 import {scenes,renderCloud,point,actor} from './cloud.js'
 import './style.css'
 
@@ -14,9 +14,9 @@ function Header(){
  return <header id="overview"><div className="wrap head">
   <Brand/>
   <nav className={menu?'open':''} onClick={()=>toggle(false)}>
-   <a href="#demo">Interactive demo</a><a href="#studio">Studio</a><a href="#benchmarks">Benchmarks</a><a href="#docs">Documentation</a>
+   <a href="#demo">Replay</a><a href="#studio">Product tour</a><a href="#benchmarks">Benchmarks</a><a href="#docs">Documentation</a>
   </nav>
-  <a className="github" href={git} aria-label="GitHub site source"><Github/>GitHub<ArrowUpRight size={15}/></a>
+  <a className="github" href="#pilot">Plan a pilot <ArrowRight/></a>
   <button className="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
  </div></header>
 }
@@ -40,10 +40,10 @@ function Replay(){
  return <><main className="wrap">
   <div className="hero">
    <div className="intro">
-    <div className="eyebrow"><b/> ADAS SCENARIO REVIEW &nbsp; / &nbsp; v0.10.0</div>
-    <h1>Search the drive.<br/><em>See the scene.</em></h1>
-    <p>Find cut-ins, close approaches and pedestrian crossings across synchronized LiDAR, camera and vehicle data.</p>
-    <div className="actions"><button className="primary" onClick={start}>Explore demo <ArrowRight/></button><a href="#docs"><BookOpen/> Read docs</a></div>
+    <div className="eyebrow"><b/> ADAS REVIEW PILOT &nbsp; / &nbsp; v0.11.0</div>
+    <h1>Find the moment.<br/><em>Verify the scene.</em></h1>
+    <p>Search recorded drives, check a cut-in against LiDAR and camera data, and export the evidence with your team’s decision.</p>
+    <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#studio"><BookOpen/> Take the tour</a></div>
    </div>
    <div className="visual" id="demo">
     <canvas ref={canvas} aria-label={scene.explain} role="img"/>
@@ -75,59 +75,106 @@ const examples=scenes.map((scene,i)=>{
  }).reduce((a,b)=>b.d<a.d?b:a)
  return {...scene,i,...sample,skew:[19.3,7.6,12.4][i]}
 })
+const steps=[
+ ['Import','Start with three synthetic tracks.','The desktop importer reads ROS PointCloud2 in MCAP and ROS bags. Check timestamps and coordinate frames before analyzing a recording.'],
+ ['Find','Narrow the review queue.','Try the 15 ms sensor filter or select a road user. In the desktop app you can also search descriptions and reviewer notes.'],
+ ['Review','Check the closest frame.','Open a replay, inspect the motion, then return here to record a decision. A corrected label keeps the original alongside it.'],
+ ['Export','Take the evidence with you.','Download the filtered examples with your decisions. The desktop app can also package timestamped sensor clips locally.']
+]
+const labels=['Cut-in','Crossing','Cyclist','Close pass','Following','Other']
+const href=(content,type='plain')=>'data:text/'+type+';charset=utf-8,'+encodeURIComponent(content)
 function Studio({inspect}){
  const [who,setWho]=useState('All'),[metres,setMetres]=useState(15),[good,check]=useState(false)
+ const [step,jump]=useState(0),[reviews,save]=useState({})
  const matches=examples.filter(r=>(who==='All'||who===r.object)&&r.d<=metres&&(!good||r.skew<=15))
- const csv=['synthetic_id,scenario,road_user,nearest_m,seconds,spread_ms',...matches.map(r=>[r.id,r.label,r.object,r.d.toFixed(2),(r.t*6).toFixed(2),r.skew].join(','))].join('\r\n')
+ const csv=['synthetic_id,original_scenario,road_user,nearest_m,seconds,spread_ms,decision,reviewed_scenario',...matches.map(r=>[
+  r.id,r.label,r.object,r.d.toFixed(2),(r.t*6).toFixed(2),r.skew,reviews[r.id]?.state||'Pending',reviews[r.id]?.label||r.label
+ ].join(','))].join('\r\n')
+ function change(r,state,label=r.label){save(v=>({...v,[r.id]:{state,label}}))}
+ const reset=()=>{check(false);setWho('All');setMetres(15)}
  return <div className="light"><section id="studio" className="wrap">
-  <div className="eyebrow"><b/> Scenario Studio &nbsp; / &nbsp; Synthetic examples</div>
-  <h2>Find a moment worth reviewing.</h2>
-  <p>Filter three sample tracks, open the closest frame in the replay, then export a CSV of your matches.</p>
+  <div className="eyebrow"><b/> Guided tour &nbsp; / &nbsp; Scenario Studio</div>
+  <h2>From a drive to a decision.</h2>
+  <div className="rail">{steps.map(([name],i)=><button key={name} aria-pressed={step===i} onClick={()=>jump(i)}><span>0{i+1}</span>{name}</button>)}</div>
   <div className="lab">
    <div className="builder">
-    <label>Road user<select value={who} onChange={e=>setWho(e.target.value)}>{['All','Vehicle','Pedestrian','Cyclist'].map(k=><option key={k}>{k}</option>)}</select></label>
-    <label>Within {metres} m<input type="range" min="3" max="15" value={metres} onChange={e=>setMetres(+e.target.value)}/></label>
-    <label className="tick"><input type="checkbox" checked={good} onChange={e=>check(e.target.checked)}/>Sensor spread ≤ 15 ms</label>
-    <button onClick={()=>{check(false);setWho('All');setMetres(15)}}>Reset filters</button>
+    <div aria-live="polite"><h3>{steps[step][1]}</h3><p>{steps[step][2]}</p></div>
+    {step===1&&<>
+     <label>Road user<select value={who} onChange={e=>setWho(e.target.value)}>{['All','Vehicle','Pedestrian','Cyclist'].map(k=><option key={k}>{k}</option>)}</select></label>
+     <label>Within {metres} m<input type="range" min="3" max="15" value={metres} onChange={e=>setMetres(+e.target.value)}/></label>
+     <label className="tick"><input type="checkbox" checked={good} onChange={e=>check(e.target.checked)}/>Sensor spread ≤ 15 ms</label>
+     <button onClick={reset}>Reset filters</button></>}
+    {step<3?<button className="next" onClick={()=>jump(step+1)}>{['Filter samples','Review matches','Export decisions'][step]} <ArrowRight/></button>:
+     <a href="#pilot">Plan a pilot <ArrowRight/></a>}
    </div>
    <div className="examples">
-    <div className="match"><strong aria-live="polite">{matches.length} {matches.length===1?'match':'matches'}</strong>
-    {matches.length>0&&<a href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv)} download="junction-synthetic.csv">Export CSV ↓</a>}</div>
-    {matches.map(r=>{const Icon=icons[r.i];return <button className="example" key={r.key} onClick={()=>inspect(r.i,r.t)}>
-     <Icon/><strong>{r.label}</strong><span>{r.d.toFixed(1)} m</span><span>{r.skew} ms</span><b>Replay <ArrowRight/></b>
-    </button>})}
-    {!matches.length&&<p>Try a larger distance or clear the sensor filter.</p>}
+    <div className="match"><strong aria-live="polite">{matches.length} synthetic {matches.length===1?'track':'tracks'}</strong>
+    {step===3&&matches.length>0?<a href={href(csv,'csv')} download="junction-synthetic.csv">Export CSV ↓</a>:<span>Range / spread</span>}</div>
+    {matches.map(r=>{
+     const Icon=icons[r.i],state=reviews[r.id]?.state||'Pending'
+     return <div key={r.key}><button className="example" onClick={()=>inspect(r.i,r.t)}>
+      <Icon/><strong>{r.label}</strong><span>{r.d.toFixed(1)} m</span><span>{r.skew} ms</span><b>Replay <ArrowRight/></b></button>
+      {step===2&&<div className="judge"><label>Decision<select aria-label={r.label+' decision'} value={state} onChange={e=>change(r,e.target.value,e.target.value==='Corrected'?labels.find(v=>v!==r.label):r.label)}>
+       {['Pending','Accepted','Rejected','Corrected'].map(s=><option key={s}>{s}</option>)}</select></label>
+       {state==='Corrected'&&<label>New label<select aria-label={r.label+' correction'} value={reviews[r.id].label} onChange={e=>change(r,state,e.target.value)}>
+        {labels.filter(v=>v!==r.label).map(s=><option key={s}>{s}</option>)}</select></label>}</div>}
+      {step===3&&<div className="judge">{state}{state==='Corrected'?' · '+reviews[r.id].label:''}</div>}
+     </div>})}
+    {!matches.length&&<button className="recover" onClick={reset}>No matches. Clear filters</button>}
    </div>
   </div>
-  <p className="footnote">The demo samples synthetic positions every 0.1 seconds and uses illustrative timestamp spreads. The private desktop app adds real camera thumbnails, LiDAR replay and synchronized clip exports.</p>
+  <p className="footnote">These examples use synthetic positions sampled every 0.1 seconds and illustrative timing. Decisions stay in this tab until you reload. No file upload is required.</p>
  </section></div>
 }
+const questions=['Identify one costly review task and a baseline time.','Confirm recording rights, retention and access.','Map sensor topics, clocks and coordinate frames.','Agree on reviewer labels and a held-out sample.','Set targets for review time, missed events and false alarms.']
+function Pilot(){
+ const [checked,set]=useState({})
+ const count=Object.values(checked).filter(Boolean).length
+ const brief=['Junction LiDAR 0.11.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
+ ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
+ return <section className="wrap pilot" id="pilot"><div>
+  <div className="eyebrow"><b/> Commercial pilot &nbsp; / &nbsp; Windows</div>
+  <h2>Start with one<br/><em>review task.</em></h2>
+  <p>Choose a question your team already checks by hand. Compare minutes per verified clip and missed events on the same licensed recordings.</p>
+  <p>Use MCAP or ROS bags for a local data check. Live GPU replay currently requires the calibrated research pipeline.</p>
+ </div><div className="readiness">
+  <div className="match"><strong>Pilot checklist</strong><output aria-live="polite">{count} / 5 ready</output></div>
+  {questions.map((q,i)=><label key={q}><input type="checkbox" checked={!!checked[i]} onChange={e=>set({...checked,[i]:e.target.checked})}/>{q}</label>)}
+  <a className="primary" href={href(brief)} download="junction-pilot-brief.txt">Download pilot brief ↓</a>
+ </div></section>
+}
 const topics=[
- ['Getting started',<><p>Try the synthetic replay above. Select a road user, press play or drag the timeline. The mint box marks the host vehicle. Amber shows the selected track and the estimated distance between centers.</p><p>The full application is a private Windows research preview. The browser demo draws an original illustrative scene locally. It contains no recorded drive data.</p></>],
- ['Studio walkthrough',<><p>In the Windows application, choose Cut-in, set the range to 20 m and select a result. Play the camera clip or scrub to the event peak. Open 3D replay to inspect the highlighted object alongside motion-compensated LiDAR. Use the timestamp spread filter to exclude loosely aligned sensor sets.</p><p>Select up to eight clips. Choose how much time to include on each side of the peak, then export locally. Every bundle includes camera frames, point packets, telemetry, track observations, calibration and original frame IDs.</p></>],
+ ['Getting started',<><p>Try the synthetic replay above. Select a road user, press play or drag the timeline. The mint box marks the host vehicle. Amber shows the selected track and the estimated distance between centers.</p><p>The full application is a private Windows pilot build. The browser demo draws an original illustrative scene locally. It contains no recorded drive data.</p></>],
+ ['Bring a recording',<><p>Use an authorized Windows checkout with Python 3.13. Set up the pilot environment, then import a short ROS2 CDR MCAP, a ROS1 .bag file or a ROS2 bag folder. Replace the topic names with those in your recording.</p><pre>{String.raw`python -m venv .venv
+python -m pip --python .venv install -r pilot/requirements.txt
+.venv/Scripts/python.exe pilot/recordings.py route.mcap --name route --cloud /points --imu /imu --limit 120
+Start-Studio.cmd`}</pre><p>Choose the imported drive to inspect sensor-space points and matched samples. Image and IMU topics are optional. Imported data needs a separate calibration and integration step before live object detection or range estimates.</p></>],
+ ['Search and human review',<><p>Prepare the pinned <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">MiniLM model</a> once with <code>python pilot/semantic.py --prepare</code>. Type “car cutting into my lane” and select Rank matches. The local search compares descriptions and notes. Find similar also weighs range, speed, TTC and timing where available.</p><p>Open Review to accept a candidate, reject a false alarm or correct a label. Save a note explaining your decision. The app retains the original prediction and records revisions. Rejected clips are hidden by default. These edits do not retrain the model.</p></>],
+ ['Studio walkthrough',<><p>In the Windows application, choose Cut-in, set the range to 20 m and select a result. Play the camera clip or scrub to the event peak. Open 3D replay to inspect the highlighted object alongside motion-compensated LiDAR. Use the timestamp spread filter to exclude loosely aligned sensor sets.</p><p>Select up to eight clips. Choose how much time to include on each side of the peak, then export locally. These KITTI bundles include camera frames, point packets, telemetry, track observations, calibration and original frame IDs.</p></>],
  ['Native setup',<><p>The full viewer needs an authorized engine checkout, Windows, Python 3.13 and MinGW-w64. After preparing the three drives using the private guide, set up a separate DirectML environment and build the index.</p><pre>{String.raw`python -m venv data/dml
 data/dml/Scripts/python.exe -m pip install -r studio/requirements.txt
 data/dml/Scripts/python.exe studio/accelerate.py --size 960 288 --original
 data/dml/Scripts/python.exe studio/build.py
-studio\build.cmd
-Start-Studio.cmd`}</pre><p>Keep the local server console open during review. Stop it with Ctrl+C. Close Studio before rebuilding the index.</p></>],
+pilot\build.cmd
+Start-Studio.cmd --adapter 0`}</pre><p>Select the DirectML adapter for your workstation. Choose Live GPU to generate new overlays or Open 3D replay to review the stored tracks. Keep the local server console open during review. Stop it with Ctrl+C. Close Studio before rebuilding the index.</p></>],
  ['Data quality and batch export',<><p>Each drive score is the percentage of expected sensor sets that have LiDAR returns and a timestamp spread of at most 15 ms across camera, LiDAR and inertial data. Missing sets reduce the score. Use it for review only.</p><pre>{`python studio/library.py --event cut_in --distance 20 --context 1 --limit 2`}</pre><p>Run this command inside the prepared Python environment. It exports up to two matching clips, each with a second of context on each side. Files stay in the local Studio export directory.</p></>],
  ['Interpreting a match',<><p>Tracks combine a camera detector, LiDAR returns and an estimated object size. Distance is measured to the estimated center. Following clearance uses an approximate bumper gap. TTC assumes constant closing speed in the current path.</p><p>Occlusion, turns, sparse returns and class errors can split or misidentify tracks. Review each candidate manually. These estimates are unsuitable for driving decisions, collision warnings or safety certification.</p></>],
- ['Tracking results · v0.10.0',<><p>The three-drive index contains 501 tracks and 43 additional review markers. We compared observations on two labeled KITTI drives, 0009 and 0051, from 2 to 40 metres. Matches require the same class and a ground-plane center distance below 2 m for vehicles or 1.25 m for pedestrians and cyclists.</p><table><thead><tr><th>Class</th><th>Prior<br/>coverage</th><th>New<br/>coverage</th><th>Predictions<br/>matched</th></tr></thead><tbody>{[['Vehicle','88.3%','90.2%','66.4%'],['Pedestrian','69.6%','83.0%','33.5%'],['Cyclist','24.3%','43.2%','94.1%']].map(([k,a,b,c])=><tr key={k}><td>{k}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody></table><p>Coverage counts the share of reference observations recovered. The last column uses predictions as its denominator. Only 16 of 37 cyclist references matched, and most pedestrian predictions lacked a match. The vehicle match fraction fell from 70.2% to 66.4%. The rules produced no recorded crossing on these drives. Scenario labels require human review.</p></>],
- ['Developer notes on inference',<><p>Two DirectML profiles use rectangular YOLOX-S inputs. The 640 × 192 profile ran at 56.44 camera frames per second across 1,521 packed frames without the viewer. The 960 × 288 profile reads original PNGs and ran at 11.04 frames per second overall, with two drives below 10. These measurements exclude model startup and LiDAR fusion.</p><p>Studio uses the higher-resolution pass for the reported tracking results. The display test used a separate, paced 640 × 192 detector. Neither test measures closed-loop reaction time.</p></>],
+ ['Offline tracking results · v0.10.0',<><p>The three-drive index contains 501 tracks and 43 additional review markers. We compared observations on two labeled KITTI drives, 0009 and 0051, from 2 to 40 metres. Matches require the same class and a ground-plane center distance below 2 m for vehicles or 1.25 m for pedestrians and cyclists.</p><table><thead><tr><th>Class</th><th>Prior<br/>coverage</th><th>New<br/>coverage</th><th>Predictions<br/>matched</th></tr></thead><tbody>{[['Vehicle','88.3%','90.2%','66.4%'],['Pedestrian','69.6%','83.0%','33.5%'],['Cyclist','24.3%','43.2%','94.1%']].map(([k,a,b,c])=><tr key={k}><td>{k}</td><td>{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody></table><p>Coverage counts the share of reference observations recovered. The last column uses predictions as its denominator. Only 16 of 37 cyclist references matched, and most pedestrian predictions lacked a match. The vehicle match fraction fell from 70.2% to 66.4%. The rules produced no recorded crossing on these drives. Scenario labels require human review.</p></>],
+ ['Developer notes on inference',<><p>Two DirectML profiles use rectangular YOLOX-S inputs. The 640 × 192 profile ran at 56.44 camera frames per second across 1,521 packed frames without the viewer. The 960 × 288 profile reads original PNGs and ran at 11.04 frames per second overall, with two drives below 10. These measurements exclude model startup and LiDAR fusion.</p><p>Studio uses the higher-resolution pass for the reported tracking results. In v0.11.0 the 640 × 192 detector runs during playback, with LiDAR depth and online association. The offline accuracy results do not measure this live path.</p></>],
  ['Data and licensing',<><p>Native research benchmarks use <a href="https://www.cvlibs.net/datasets/kitti/raw_data.php">KITTI raw data</a> under its noncommercial terms. The detector uses <a href="https://github.com/Megvii-BaseDetection/YOLOX">YOLOX</a>. A commercial deployment needs appropriately licensed data and a review of model rights.</p><p><a href={git}>The public repository</a> contains this React site and synthetic demo. The native application, weights and sensor recordings are separate.</p></>]]
 function App(){
  return <><Header/><Replay/>
   <section className="wrap" id="benchmarks">
-   <div className="eyebrow"><b/> Native benchmarks &nbsp; / &nbsp; v0.10.0</div>
-   <h2>Multi-drive playback at 1080p.</h2>
-   <div className="grid stats">{[['59.98 FPS','verified native playback'],['11.93 FPS','concurrent camera detection'],['182.3M','recorded points across three drives']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
-   <p className="note">In one 60-second foreground run, Radeon Vega 8 rendered indexed tracks and a median of 946,898 points per frame. Windows verified 3,599 consecutive refresh intervals across two drive changes. A separate RX 560X processed 716 camera frames from a recorded drive using DirectML at a target of 12 FPS.</p>
-   <p className="note detail">The detector ran independently. Its output did not feed the displayed tracks. A prior run on one adapter lost foreground focus, skipped two sensor sets and failed the playback check. These native measurements exclude the web demo.</p>
+   <div className="eyebrow"><b/> Native benchmarks &nbsp; / &nbsp; v0.11.0</div>
+   <h2>Live perception during 1080p replay.</h2>
+   <div className="grid stats">{[['59.98 FPS','displayed over 60 seconds'],['578 / 578','sensor frames with a live result'],['35.6 ms','median time to process a frame']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
+   <p className="note">In a foreground run across three KITTI drives, Windows verified all 3,599 refresh intervals. The Vega 8 rendered a median of 946,898 points per frame. The RX 560X ran DirectML camera detection. LiDAR depth and online tracking supplied the displayed overlays. Boxes appeared on 2,468 presentations.</p>
+   <p className="note detail">The recording supplied 9.6 sensor frames per second. A 100 ms playback buffer brought median request-to-display time to 149.6 ms. An earlier run lost foreground focus, averaged 58.48 FPS and missed seven results on displayed frames. These measurements apply to recorded replay on one laptop. Field latency and live-path accuracy remain untested.</p>
   </section>
   <div className="light"><section className="wrap docs" id="docs"><div><div className="eyebrow"><b/> Field guide</div><h2>Documentation</h2></div><div>
    {topics.map(([title,content],i)=><details key={title} open={i===0}><summary>{title}<ChevronDown/></summary>{content}</details>)}
   </div></section></div>
+  <Pilot/>
   <footer className="wrap"><Brand/><a href={git}>Site source <ArrowUpRight/></a><a href="#overview">Back to top ↑</a></footer>
  </>
 }

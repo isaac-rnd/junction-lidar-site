@@ -86,3 +86,29 @@ h1{font-size:10.45vw;margin:16px 0}.eyebrow{font-size:10px}.visual{width:134%;ma
 .controls,.caption{padding:13px}.switches{gap:1px}.switches button{gap:4px;font-size:12px;padding:8px 2px}.switches svg{width:15px}.caption span,output{font-size:11px}.caption p{font-size:12px}.play{width:32px;height:32px}
 footer{flex-wrap:wrap;gap:16px;font-size:12px;height:auto;padding:30px 0}footer .brand{flex-basis:100%}
 }
+.rail{margin:40px 0 0;display:grid;grid-template-columns:repeat(4,1fr)}
+.rail button{font-size:17px;font-weight:720;color:#546876;border-bottom:2px solid #d1dddf;padding:12px 0}
+.rail span,.match span{font:13px Plex,monospace}
+.rail button[aria-pressed=true],.rail button:hover{border-color:#088168;color:#087660}
+.lab{margin-top:24px;grid-template-columns:36% 1fr}
+.builder h3{margin:0 0 12px;line-height:1.25}
+.builder p{font-weight:500}
+.builder .next,.recover{background:#096953;color:white;border-radius:7px;padding:10px 16px;justify-content:space-between;align-self:end}
+.judge{display:flex;flex-wrap:wrap;gap:14px;margin:-8px 0 16px 36px;font-size:13px;color:#086051;font-weight:700}
+.judge label{display:flex;align-items:center;gap:8px}
+.judge select{font:inherit;color:#16383b;padding:6px;border:1px solid #b8cccf;border-radius:6px;background:#f2f7f7}
+.match span{color:#526574}
+.recover{margin-top:16px;font-size:14px}
+.pilot{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:center}
+.pilot p{margin:20px 0 0;color:#b5c6d2;max-width:485px}
+.readiness{border:1px solid #2c404d;border-radius:14px;padding:clamp(18px,3vw,38px);background:#0e1c27}
+.readiness strong{font-size:20px;letter-spacing:-.5px}
+.readiness output{color:var(--mint)}
+.readiness label{display:flex;gap:14px;cursor:pointer;padding:12px 0;border-top:1px solid #2a3a47;font-size:15px}
+.readiness input{appearance:auto;width:17px;height:17px;flex:none;accent-color:var(--mint);background:none}
+.readiness a{margin-top:16px;font-size:15px;font-weight:700}
+footer{border-top:1px solid var(--line)}
+@media(min-width:881px){h1{font-size:clamp(47px,4.85vw,74px)}}
+@media(max-width:960px){.lab{grid-template-columns:100%}.builder{grid-template-columns:1fr}.pilot{grid-template-columns:1fr;gap:36px}.pilot br{display:none}.pilot em:before{content:' '}}
+@media(max-width:570px){.rail button{gap:4px;font-size:13px}.rail span{font-size:10px}.match span{font-size:11px}.judge{margin:0 0 15px 6px}.actions{gap:16px}.actions a{gap:5px}.primary{padding:12px 13px}.readiness label{font-size:14px}.brand{font-size:18px}}
+@media(max-width:380px){.rail span,.actions a svg{display:none}.github{margin-right:12px}.actions{font-size:13px}.switches svg{display:none}}
