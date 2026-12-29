@@ -51,6 +51,18 @@ h3{font-size:22px;letter-spacing:-.03em;margin:17px 0 10px}
 .stats>div{color:var(--mute)}.stats strong{display:block;color:var(--mint);font-size:clamp(36px,4.6vw,72px);line-height:1.25;letter-spacing:-.055em}
 .note{border-top:1px solid var(--line);padding-top:26px;color:var(--mute);font-size:15px;margin-top:48px;max-width:1040px}
 .note.detail{margin-top:12px;padding:0;border:0}
+#studio>p{margin:18px 0 0;max-width:870px}.footnote{font-size:14px}
+.lab{margin:36px 0 22px;display:grid;grid-template-columns:30% 1fr;border:1px solid #ccd9de;border-radius:15px;overflow:hidden;background:white}
+.builder{background:#e7efef;padding:28px;display:grid;gap:15px;align-content:start;font-size:14px;font-weight:650}
+.builder label,.builder select{display:block;width:100%}.builder select{padding:9px 12px;margin-top:5px;font:inherit;color:#12232a;background:white;border:1px solid #bacbd0;border-radius:7px}
+.builder input{appearance:auto;accent-color:#087660;width:100%;display:block;background:none;margin:4px 0 0}
+.builder .tick{display:flex;align-items:center;gap:9px}.tick input{width:17px;flex:none;margin:0}
+.builder button,.example b{font-weight:700;color:#087660}
+.examples{padding:22px 30px;min-width:0}.match,.example{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px}
+.match{padding-bottom:16px;font-size:15px}.match a{font-size:14px}.example{padding:22px 5px;border-top:1px solid #d7e1e5;text-align:left;font-size:15px}.example:hover{background:#f2f9f7}
+.example>svg{color:#087660}.example strong{flex:1}.example span{font:14px Plex,monospace;min-width:19%;color:#526574}.example b{display:flex;align-items:center;gap:7px}
+@media(max-width:880px){.lab{grid-template-columns:100%}.builder{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.builder{padding:20px;grid-template-columns:100%}.examples{padding:18px 12px}.example{gap:5px;font-size:12px}.example span{font-size:10px}.example svg{display:none}.match{font-size:14px}table{font-size:12px}}
 .docs{display:grid;grid-template-columns:39% minmax(0,1fr);gap:6%}
 details{border-bottom:1px solid #cad8de}summary{display:flex;justify-content:space-between;font-weight:700;list-style:none;padding:22px 0;font-size:19px}summary::-webkit-details-marker{display:none}details[open] svg{transform:rotate(180deg)}details p,pre{margin:0 0 20px}pre{overflow:auto;color:var(--mint);background:#091720;padding:17px;border-radius:8px;line-height:2}code{font-size:14px}
 footer{gap:28px;height:114px}footer .brand{margin-right:auto}

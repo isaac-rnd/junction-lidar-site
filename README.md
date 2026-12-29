@@ -6,6 +6,8 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Develop
 
+The v0.10.0 Studio walkthrough filters three synthetic tracks by class, nearest sampled distance and illustrative sensor spread. Replay seeks to the selected sample. CSV exports contain only these illustrative results. The native v0.10.0 measurements and limitations appear in the benchmark section and field guide.
+
 Use Node 22.19 or a compatible newer version, then run `npm ci` and `npm run dev`. Edit the page and documentation in `src/main.jsx` and styles in `src/style.css`.
 
 ## Publish
