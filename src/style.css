@@ -155,3 +155,34 @@ nav{gap:clamp(17px,2.4vw,39px)}
 .bars button[aria-pressed=true] i span,.bars button:hover i span{background:var(--mint)}
 @media(max-width:930px){.corridor{grid-template-columns:1fr;gap:32px}.samples{font-size:12px}}
 @media(max-width:520px){.samples{font-size:10px}.presets button{padding:8px 9px;font-size:12px}.verdict strong{font-size:16px}.plan svg{width:112%;margin:0 -6%}.plan svg text{font-size:14px}}
+.finder>p{margin-top:18px;max-width:710px;color:#445965;font-size:18px}
+.queryStrip,.queryStrip label,.picks button,.qTimes{display:flex}
+.queryStrip{margin:34px 0 24px;gap:16px;align-items:end;flex-wrap:wrap}
+.queryStrip label{flex-direction:column;gap:6px;color:#385260;font-size:13px;font-weight:700}
+.queryStrip select{background:white;border:1px solid #c6d4d8;color:#13232b;border-radius:7px;padding:10px 28px 10px 12px;font:600 15px Manrope;min-height:44px}
+.queryStrip output{color:#166653;margin-left:auto;padding:12px 0}
+.picks{display:grid;grid-template-columns:1fr 1.35fr;gap:26px}
+.picks button{padding:16px 20px;gap:16px;text-align:left;width:100%;border-bottom:1px solid #c6d4d8}
+.picks button[aria-pressed=true]{border-radius:8px;border-color:transparent;box-shadow:inset 4px 0 #09785c;background:#d5f2e8}
+.picks button:hover{background:#e2edeb}
+.picks button span,.picks small,.qTimes{font:13px/1.5 Plex,monospace}
+.picks small{display:block;color:#3f5864;margin-top:4px}
+.picks button svg{margin-left:auto;flex-shrink:0}
+.intervals{padding:clamp(20px,3vw,40px);background:#0b1a24;color:#fff;border-radius:16px}
+.intervals .eyebrow,.evidence14 a{color:var(--mint)}
+.intervals h3{margin-top:10px;font-size:clamp(23px,2.25vw,34px)}
+.intervals p,.evidence14>p{color:#b8c9d1;font-size:15px;line-height:1.7}
+.intervals p{margin-top:13px}
+.laneTime{background:repeating-linear-gradient(90deg,#263944 0px 1px,transparent 1px 10%);padding:4px 0;margin-top:24px}
+.laneTime span{position:relative;display:block;color:#081118;background:var(--mint);padding:4px 0;border-radius:4px;text-align:center;font:12px/1.55 Plex,monospace}
+.laneTime span+span{background:#f8bd70;margin-top:8px}
+.qTimes{justify-content:space-between;margin:8px 0 18px;color:#b8c9d1;font-size:11px}
+.evidence14{margin-bottom:72px}
+.evidence14 h3{margin-top:38px;font-size:28px}
+.auditTable{overflow:auto;margin-top:16px}
+.auditTable table{min-width:495px;max-width:920px}
+.auditTable th,.auditTable td{border-color:var(--line);padding:11px 2px}
+.auditTable th{color:var(--mint)}
+.evidence14 a{text-decoration:underline}
+@media(max-width:850px){.picks{grid-template-columns:1fr}.queryStrip output{margin:0;padding:6px 0}.queryStrip label{flex:1}.queryStrip select{padding:10px 6px}.queryStrip{gap:12px}.laneTime span{font-size:10px}}
+@media(max-width:500px){.queryStrip output{width:100%}.picks button{padding:14px 11px;gap:10px}.intervals{padding:18px}.laneTime span+span{width:30%!important}.finder>p{font-size:16px}}

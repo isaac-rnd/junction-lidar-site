@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,BookOpen,Play,Pause,CarFront,PersonStanding,Bike,TrafficCone,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
 import {scenes,renderCloud,point,actor,distance} from './cloud.js'
 import {Corridor} from './Corridor.jsx'
+import {Queue,Evidence} from './Queue.jsx'
 import trial from './measures.json'
 import './style.css'
 
@@ -16,7 +17,7 @@ function Header(){
  return <header id="overview"><div className="wrap head">
   <Brand/>
   <nav className={menu?'open':''} onClick={()=>toggle(false)}>
-   <a href="#demo">Replay</a><a href="#studio">Product tour</a><a href="#benchmarks">Benchmarks</a><a href="#docs">Docs</a><a href="#score">Pilot metrics</a>
+   <a href="#demo">Replay</a><a href="#queue">Review queue</a><a href="#benchmarks">Benchmarks</a><a href="#docs">Docs</a><a href="#score">Pilot metrics</a>
   </nav>
   <a className="github" href="#pilot">Plan a pilot <ArrowRight/></a>
   <button className="menu" aria-expanded={menu} aria-label="Toggle navigation" onClick={()=>toggle(!menu)}>{menu?<X/>:<Menu/>}</button>
@@ -42,10 +43,10 @@ function Replay(){
  return <><main className="wrap">
   <div className="hero">
    <div className="intro">
-    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.13.0</div>
-    <h1>Find roadworks.<br/><em>Check the lane.</em></h1>
-    <p>Find possible closures in recorded drives. Check signs, cones and barriers against LiDAR and camera views, then export the clips that need a closer look.</p>
-    <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#corridor"><BookOpen/> Test a closure</a></div>
+    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.14.0</div>
+    <h1>Find rare events.<br/><em>Review by clip.</em></h1>
+    <p>Search recorded drives for work zones with pedestrians or cyclists. Set a review budget, inspect synchronized LiDAR and camera evidence, then export the clips your team needs.</p>
+    <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#queue"><BookOpen/> Try the queue</a></div>
    </div>
    <div className="visual" id="demo">
     <canvas ref={canvas} aria-label={scene.explain} role="img"/>
@@ -67,7 +68,7 @@ function Replay(){
    </div>
    <div className="caption" aria-live="polite"><span><ScanLine/> {scene.query}</span><p>{scene.explain}</p></div>
   </div>
- </main><Corridor/><Studio inspect={(n,t)=>{choose(n);seek(t);play(false);document.querySelector('#demo').scrollIntoView({block:'center',behavior:'smooth'})}}/></>
+ </main><Queue/><Corridor/><Studio inspect={(n,t)=>{choose(n);seek(t);play(false);document.querySelector('#demo').scrollIntoView({block:'center',behavior:'smooth'})}}/></>
 }
 // Sample the same scene geometry used by the replay, including the host center.
 const examples=scenes.map((scene,i)=>{
@@ -157,13 +158,13 @@ const questions=['Identify one costly review task and a baseline time.','Confirm
 function Pilot(){
  const [checked,set]=useState({})
  const count=Object.values(checked).filter(Boolean).length
- const brief=['Junction LiDAR 0.13.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
- ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
+ const brief=['Junction LiDAR 0.14.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
+ ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Review budget ______   Per drive cap ______','Verified distinct encounters per reviewer-hour ______','Precision at budget ______   Extra proposals per hour ______','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
  return <section className="wrap pilot" id="pilot"><div>
   <div className="eyebrow"><b/> Commercial pilot &nbsp; / &nbsp; Windows</div>
   <h2>Start with one<br/><em>review task.</em></h2>
-  <p>Start with a route your team already checks for temporary closures. Include ordinary traffic, roadside equipment and work zones that leave the lane open.</p>
-  <p>Have one reviewer label the full route without predictions. Time a separate assisted pass on the same task. Compare missed events, extra reviews per hour and time per verified clip.</p>
+  <p>Choose work zones where pedestrians or cyclists appear. Reserve entire routes for evaluation before tuning. Include ordinary traffic, roadside equipment and work zones that leave the lane open.</p>
+  <p>Have one reviewer label the full route without predictions. Compare the same clip budget in drive order and rare-first order with separate reviewers. Compare missed events, extra reviews per hour and time per verified clip.</p>
  </div><div className="readiness">
   <div className="match"><strong>Pilot checklist</strong><output aria-live="polite">{count} / 5 ready</output></div>
   {questions.map((q,i)=><label key={q}><input type="checkbox" checked={!!checked[i]} onChange={e=>set({...checked,[i]:e.target.checked})}/>{q}</label>)}
@@ -185,6 +186,13 @@ function WorkzoneScores(){
  <p>“Extra” includes unclassified regions, barriers without corresponding labels and class errors. These selected images cannot establish a clear-road false-alarm rate. Barrier types and lane closures still need independently labeled sequences.</p></>
 }
 const topics=[
+ ['Find rare events · v0.14.0',<><p>In Scenario Studio, open Find rare events. Choose a road user, review budget and per-drive cap. The queue merges overlapping work-zone and closure intervals and checks for road users within two seconds on the same drive. A sensor gap stops the join.</p>
+ <pre>{String.raw`.venv/Scripts/python.exe pilot/mine.py route --traffic --roadworks
+.venv/Scripts/python.exe pilot/fleet.py --task vru --limit 20 --cap 2 --out queue.json`}</pre>
+ <p>Frequency counts distinct eligible point streams with the same equipment, road-user types, closure status and track persistence. Inspect the peak or jump to the user. Save decisions and rebuild to replace completed clips. Use unflagged samples to look for omissions. Full recordings need separate blind review to estimate misses.</p>
+ <p><a href="#queue">Try the synthetic queue</a> · <a href="#studio">Review a scene</a> · <a href="#corridor">Test a lane closure</a></p></>],
+ ['Train with reviewed labels',<><p>The optional research detector covers cones, vertical panels and a combined sign or board category. It lacks a barrier class. The model used 196 training and 28 tuning images. No weights or training images are bundled.</p>
+ <p>On authorized data, export local proposals with <code>pilot/labels14.py</code>. Correct or remove every box and add missing objects. Verify empty images too. Keep training, tuning and evaluation routes separate. Use the holdout only after freezing the model.</p></>],
  ['Equipment detection results · v0.13.0',<WorkzoneScores/>],
  ['Reviewing a possible lane closure',<><p>Import a route with camera data and verify the calibration and timing. Confirm that the LiDAR X axis points forward and Y points left. For a straight 3.5 m lane centered on the sensor, run the commands below from a prepared engine checkout. Set the actual width and lateral offset for your rig.</p>
  <pre>{String.raw`.venv/Scripts/python.exe pilot/mine.py route --roadworks --lane-width 3.5 --lane-offset 0
@@ -247,7 +255,7 @@ function RunChart(){
 function App(){
  return <><Header/><Replay/>
   <section className="wrap" id="benchmarks">
-   <div className="eyebrow"><b/> Native benchmarks &nbsp; / &nbsp; v0.13.0</div>
+   <Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
    <h2>30 minutes of 1080p replay.</h2>
    <div className="grid stats">{[[trial.submission_fps.toFixed(2)+' FPS','submitted by the application'],[ms(trial.request_to_ready_ms[1]),'p95 time to a live result'],[ms(partial.request_to_display_ms[1]),'p95 to display on the foreground subset']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
    <p className="note"><strong>Uninterrupted 60 FPS was not verified.</strong> The viewer was inactive for {(trial.inactive_seconds/60).toFixed(1)} minutes. The Windows display check returned {trial.display}. The application submitted {number(trial.submissions)} frames on the Vega 8, including {number(trial.ready)} with a matching live result from the RX 560X. {trial.minutes_fully_active} of 30 minutes had uninterrupted foreground focus.</p>

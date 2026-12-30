@@ -6,7 +6,9 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Develop
 
-The v0.13.0 tour includes a synthetic lane exercise with an adjustable barrier position, lane width and missing scan. The four synthetic scenes support filtering, review and CSV export. The pilot checklist and calculator use local, illustrative inputs. The site sends no telemetry and stores no user information.
+The v0.14.0 queue uses 21 fictional encounters on eight drives. Switch to drive order to compare coverage at a fixed budget. The browser example illustrates the workflow with a simplified set of features. No inference runs in the browser. The public summary in `src/v14.json` contains selected aggregate search, GPU worker and detection measurements. The prior v0.13.0 display test is historical. No on-screen v0.14.0 result is available.
+
+The tour includes a synthetic lane exercise with an adjustable barrier position, lane width and missing scan. The four synthetic scenes support filtering, review and CSV export. The pilot checklist and calculator use local, illustrative inputs. The site sends no telemetry and stores no user information.
 
 The native measurements in `src/measures.json` come from the engine release’s aggregate report generator. The application submission rate, foreground coverage and partial display latency are distinct. The run did not verify continuous 60 FPS. The field guide includes equipment comparisons on two image samples, live road-user tradeoffs, short imported-clip checks and an independent review protocol.
 
