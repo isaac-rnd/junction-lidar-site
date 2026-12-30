@@ -6,7 +6,7 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Develop
 
-The v0.11.0 tour follows three synthetic tracks through import, filtering, review and CSV export. The pilot checklist creates a text brief locally. Changes stay in memory until reload. No user information is submitted. The benchmark section reports both native trials, distinguishes display refresh from sensor cadence and separates the older offline accuracy figures from the live path.
+The v0.12.0 tour follows four synthetic scenes, including a cone taper and striped barricade, through import, filtering, review and CSV export. The pilot checklist creates a text brief locally. The editable pilot comparison uses illustrative inputs. It sends no telemetry. Changes stay in memory until reload. No user information is submitted. The benchmark section reports the 30-minute native run, distinguishes display refresh from sensor cadence and separates the older offline accuracy figures from the live path.
 
 Use Node 22.19 or a compatible newer version, then run `npm ci` and `npm run dev`. Edit the page and documentation in `src/main.jsx` and styles in `src/style.css`.
 

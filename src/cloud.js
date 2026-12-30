@@ -4,11 +4,18 @@ const W=1040,H=728
 export const scenes=[
  {key:'cut',label:'Cut-in',object:'Vehicle',id:'014',color:'#ffb15d',query:'Show vehicles cutting in within 20 m',explain:'The amber vehicle moves into the ego corridor. Check the lateral motion before the lane change.'},
  {key:'cross',label:'Crossing',object:'Pedestrian',id:'027',color:'#ffb15d',query:'Find pedestrians crossing within 15 m',explain:'A pedestrian crosses from the left. Scrub the scene to inspect the closest approach.'},
- {key:'bike',label:'Cyclist',object:'Cyclist',id:'035',color:'#ffb15d',query:'Find cyclists within 10 m',explain:'A cyclist travels alongside the vehicle on the right. Compare the spacing as the vehicle draws closer.'}
+ {key:'bike',label:'Cyclist',object:'Cyclist',id:'035',color:'#ffb15d',query:'Find cyclists within 10 m',explain:'A cyclist travels alongside the vehicle on the right. Compare the spacing as the vehicle draws closer.'},
+ {key:'works',label:'Roadworks',object:'Work zone',id:'042',color:'#ffb15d',query:'Find cones and barriers beside the travel lane',explain:'The amber outline marks a temporary barricade. Follow the cone taper and check which lane remains clear.'}
 ]
 export function point(x,y,z=0){return [544+27*(.83*x+.558*y),388+27*(.31*x-.464*y-.83*z)]}
+export function host(i,t){return [-1,i===3?-11+8*t:-6.7]}
+export function distance(i,t){
+ const [x,y]=actor(i,t),[u,v]=host(i,t)
+ return Math.hypot(x-u,y-v)
+}
 export function actor(i,t){
  const ease=(1-Math.cos(pi*t))/2
+ if(i===3)return [4.45,.8,0,0]
  if(i===1)return [-5.3+11*t,1.4,0,0]
  if(i===2)return [4.15,6-10*t,0,.03]
  return [4.8-4.7*ease,-1.9+5.5*t,0,-.36*sin(pi*t)]
@@ -117,19 +124,49 @@ export function renderCloud(canvas){
    for(let f of faces)path(f,color,width)
    for(let i=0;i<4;i++)path([faces[0][i],faces[1][i]],color,width)
  }
+ function workzone(x,y){
+   function cone(u,v){
+     scatter(140,(a,b)=>dot(u+.54*(a-.5),v+.54*(b-.5),.06,'#ef7536',1.9,.86))
+     scatter(220,(a,b)=>{
+       const rad=.225-.192*b
+       dot(u+rad*sin(2*pi*a),v+rad*cos(2*pi*a),.08+b*.87,
+           (b>.32&&b<.47)||(b>.68&&b<.82)?'#fffada':'#ff792f',1.8,.95)
+     })
+   }
+   for(let j=0;j<6;j++)cone(5.87-.66*j,-5.8+j*1.22)
+   for(let j=0;j<4;j++)cone(2.48,y+1.35+1.8*j)
+   for(const side of [-1,1]){
+     const u=x+side*1.44
+     line([u,y-.48,.03],[u,y+.48,.03],60,'#ff7b42',2.4)
+     line([u,y,0],[u,y,1.5],90,'#ffbd78',2.3)
+     scatter(70,(a,b)=>dot(u+.11*sin(2*pi*a),y+.11*cos(2*pi*a),1.5+b*.17,'#ffc34c',2.4))
+   }
+   for(const h of [.48,1.04]){
+     scatter(1150,(a,b,c)=>{
+        const u=a*3.45
+        dot(x-1.725+u,y+(c-.5)*.11,h+b*.36,Math.floor(2.45*u+b*.75)%2?'#fff2dc':'#ff672a',1.75,.95)
+     })
+   }
+ }
  return (i,t)=>{
    ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H);seed=12
-   car(-1,-6.7);car(-4.7,9-t*11,pi);car(4.8,-11+t*3)
+   const [hx,hy]=host(i,t)
+   car(hx,hy);car(-4.7,9-t*11,pi);if(i!==3)car(4.8,-11+t*3)
    car(-6.99,-5,pi);car(-7.05,-11,pi);car(9-t*5,10,pi/2)
    const [x,y,z,angle]=actor(i,t)
-   if(i===0)car(x,y,angle,true)
+   if(i===3)workzone(x,y)
+   else if(i===0)car(x,y,angle,true)
    else{
      scatter(450,(a,b)=>dot(x+.24*sin(a*6.28),y+.2*cos(a*6.28),.1+1.67*b,'#ffbc69',1.9))
      if(i===2)for(let side of [-1,1])scatter(190,a=>dot(x,y+side*.65+.36*sin(a*2*pi),.4+.36*cos(a*2*pi),'#ffd19a',2))
    }
    flush()
-   bounds(-1,-6.7,0,2.3,4.8,1.9,'#6efcdb',1.45)
+   bounds(hx,hy,0,2.3,4.8,1.9,'#6efcdb',1.45)
    bounds(-4.7,9-t*11,pi,2.3,4.8,1.9,'#79cffa',1.1)
+   if(i===3){
+     bounds(x,y,0,3.85,1.21,1.85,'#ffb15d',1.85)
+     return
+   }
    const trail=Array.from({length:40},(_,j)=>point(...actor(i,t*j/39).slice(0,2),.04))
    path(trail,'#ffb15daa',2)
    bounds(x,y,angle,i?1:2.34,i===1?1:i===2?2.2:4.86,2,'#ffb15d',2)
