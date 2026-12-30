@@ -133,6 +133,15 @@ export function renderCloud(canvas){
            (b>.32&&b<.47)||(b>.68&&b<.82)?'#fffada':'#ff792f',1.8,.95)
      })
    }
+   // Portable warning sign on the approach, drawn as samples on its face.
+   const sx=7.24,sy=-4
+   line([sx,sy,0],[sx,sy,2.5],150,'#afdced',2.1)
+   scatter(1800,(a,b)=>{
+     const h=Math.sqrt(a),u=(b-.5)*1.78*h
+     const edge=h>.85||Math.abs(u)>.89*h-.12
+     const symbol=Math.abs(u)<.08&&((h>.31&&h<.61)||(h>.68&&h<.76))
+     dot(sx+u,sy,3.05-1.65*h,edge?'#ff6239':symbol?'#201709':'#ffd374',1.7,.96)
+   })
    for(let j=0;j<6;j++)cone(5.87-.66*j,-5.8+j*1.22)
    for(let j=0;j<4;j++)cone(2.48,y+1.35+1.8*j)
    for(const side of [-1,1]){

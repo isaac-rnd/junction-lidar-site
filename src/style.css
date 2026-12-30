@@ -140,3 +140,18 @@ nav{gap:clamp(17px,2.4vw,39px)}
 .scale{font:12px Plex,monospace;margin:8px 0 18px}.runLine{border-top:1px solid var(--line);padding:14px 0 10px}
 .run p{color:#96adbb}
 @media(max-width:580px){.run .match{align-items:flex-start;flex-direction:column;gap:4px}.bars{gap:2px}.runLine{align-items:flex-start;flex-direction:column;gap:4px}.run .match span{font-size:11px}}
+.corridor{display:grid;grid-template-columns:44% minmax(0,1fr);gap:8%;align-items:center;padding-top:12px}
+.corridor h2{font-size:clamp(34px,3.6vw,52px)}.corridor p{color:var(--mute);margin-top:18px}
+.corridor label{display:block;color:#dae9ef;font-weight:600;font-size:14px;margin-top:22px}.corridor output{float:right;color:var(--mint)}.corridor input[type=range]{display:block;width:100%;margin:16px 0 0;accent-color:var(--mint)}
+.presets,.samples,.verdict{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.presets{justify-content:flex-start;margin-top:22px}
+.presets button{padding:8px 13px;border:1px solid #344954;border-radius:7px;font-size:13px;font-weight:650}
+.presets button[aria-pressed=true],.presets button:hover{color:var(--mint);background:#143530;border-color:#266052}
+.plan{background:#0d1b26;border:1px solid #263c4d;border-radius:14px;overflow:hidden}
+.plan svg{width:100%;height:auto;display:block;background:#0a151e}.plan p{font-size:13px;margin:16px 5% 22px}
+.verdict,.samples{margin:19px 5% 0}.verdict strong{font-size:18px}.verdict span,.samples{font:13px Plex,monospace;color:#ffb15d}
+.samples span{border-top:2px solid currentColor;flex:1;padding-top:8px}.samples span.ok{color:var(--mint)}
+.bars i{position:relative}.bars button.lost i{background:#ba7941}.bars i span{display:block;width:100%;position:absolute;bottom:0;background:#4ab299}
+.bars button[aria-pressed=true] i span,.bars button:hover i span{background:var(--mint)}
+@media(max-width:930px){.corridor{grid-template-columns:1fr;gap:32px}.samples{font-size:12px}}
+@media(max-width:520px){.samples{font-size:10px}.presets button{padding:8px 9px;font-size:12px}.verdict strong{font-size:16px}.plan svg{width:112%;margin:0 -6%}.plan svg text{font-size:14px}}

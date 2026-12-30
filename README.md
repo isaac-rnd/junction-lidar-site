@@ -6,7 +6,9 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Develop
 
-The v0.12.0 tour follows four synthetic scenes, including a cone taper and striped barricade, through import, filtering, review and CSV export. The pilot checklist creates a text brief locally. The editable pilot comparison uses illustrative inputs. It sends no telemetry. Changes stay in memory until reload. No user information is submitted. The benchmark section reports the 30-minute native run, distinguishes display refresh from sensor cadence and separates the older offline accuracy figures from the live path.
+The v0.13.0 tour includes a synthetic lane exercise with an adjustable barrier position, lane width and missing scan. The four synthetic scenes support filtering, review and CSV export. The pilot checklist and calculator use local, illustrative inputs. The site sends no telemetry and stores no user information.
+
+The native measurements in `src/measures.json` come from the engine release’s aggregate report generator. The application submission rate, foreground coverage and partial display latency are distinct. The run did not verify continuous 60 FPS. The field guide includes equipment comparisons on two image samples, live road-user tradeoffs, short imported-clip checks and an independent review protocol.
 
 Use Node 22.19 or a compatible newer version, then run `npm ci` and `npm run dev`. Edit the page and documentation in `src/main.jsx` and styles in `src/style.css`.
 
