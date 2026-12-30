@@ -134,7 +134,7 @@ nav{gap:clamp(17px,2.4vw,39px)}
 .bars button{background:#21303b;height:72px;position:relative;align-items:end;justify-content:center}
 .bars i{display:block;width:100%;background:#4ab299;border-radius:3px 3px 0 0}
 .bars button:hover i,.bars button[aria-pressed=true] i{background:var(--mint)}
-.bars .lost i{background:#e49e54}
+.bars button.lost i,.bars button.lost[aria-pressed=true] i{background:#e49e54}
 .bars button[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
 .scale,.runLine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .scale{font:12px Plex,monospace;margin:8px 0 18px}.runLine{border-top:1px solid var(--line);padding:14px 0 10px}
