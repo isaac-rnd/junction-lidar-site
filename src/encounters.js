@@ -9,8 +9,8 @@ export const events=patterns.flatMap(([gear,user,count],g)=>Array.from({length:c
  return {gear,user,drive:'Route '+String.fromCharCode(65+drive),id:g+'-'+j,
   start,end:start+5,gap,actor:start+5+gap,frames,signature:gear+' / '+user}
 }))
-export function pick(task,order,budget){
- const eligible=events.filter(e=>task==='Both'||e.user===task)
+export function pick(task,order,budget,maxGap=2){
+ const eligible=events.filter(e=>(task==='Both'||e.user===task)&&e.gap<=maxGap)
  const freq=new Map()
  for(const e of eligible){
   if(!freq.has(e.signature))freq.set(e.signature,new Set())
@@ -29,4 +29,11 @@ export function pick(task,order,budget){
   used.add(row.drive)
   return true
  }).slice(0,budget)
+}
+
+export function parseExample(input){
+ const match=/^(?:find |show )?([2-5]) (?:rare )?(?:work zones?|roadworks) with (pedestrians? or cyclists?|pedestrians?|cyclists?) within (0(?:\.\d+)?|1(?:\.\d+)?|2(?:\.0+)?) ?(?:s|seconds?)$/.exec(input.trim().toLowerCase().replace(/\s+/g,' '))
+ if(!match)return null
+ const [,number,person,gap]=match
+ return {task:person.includes(' or ')?'Both':person.startsWith('cyclist')?'Cyclist':'Pedestrian',budget:+number,gap:+gap}
 }

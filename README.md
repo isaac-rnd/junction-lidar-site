@@ -6,7 +6,11 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Develop
 
-The v0.14.0 queue uses 21 fictional encounters on eight drives. Switch to drive order to compare coverage at a fixed budget. The browser example illustrates the workflow with a simplified set of features. No inference runs in the browser. The public summary in `src/v14.json` contains selected aggregate search, GPU worker and detection measurements. The prior v0.13.0 display test is historical. No on-screen v0.14.0 result is available.
+The v0.15.0 search demo accepts a small English grammar with 2–5 clips, a pedestrian or cyclist filter and a gap from 0 to 2 seconds. Frequency is computed after filtering. The demo runs entirely in the browser. The Windows application also supports distance and tracking filters, GPU batch processing and reviewed regression manifests.
+
+The current measurements in `src/Findings.jsx` are selected aggregates from the private release. Search uses a synthetic million-interval library. Mining uses three real KITTI sequences. The detector evaluation uses a subset of [AHRV](https://doi.org/10.5281/zenodo.22914618) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [the authors' paper](https://www.mdpi.com/2306-5729/11/11/304). No v0.15.0 on-screen performance claim is supported.
+
+The queue uses 21 fictional encounters on eight drives. Switch to drive order to compare coverage at a fixed budget. The browser example illustrates the workflow with a simplified set of features. No inference runs in the browser. The public summary in `src/v14.json` contains selected aggregate search, GPU worker and detection measurements. The prior v0.13.0 display test is historical. No on-screen v0.14.0 result is available.
 
 The tour includes a synthetic lane exercise with an adjustable barrier position, lane width and missing scan. The four synthetic scenes support filtering, review and CSV export. The pilot checklist and calculator use local, illustrative inputs. The site sends no telemetry and stores no user information.
 

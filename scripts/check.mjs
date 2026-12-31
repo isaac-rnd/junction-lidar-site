@@ -23,3 +23,21 @@ for(const task of ['Both','Cyclist','Pedestrian']){
 assert.equal(new Set(pick('Both','Rare first',3).map(r=>r.signature)).size,3)
 assert.equal(new Set(pick('Both','Drive and time',3).map(r=>r.signature)).size,1)
 console.log('Synthetic queue filters, budgets and coverage verified')
+import {parseExample} from '../src/encounters.js'
+for(const bad of ['','10 work zones','Find 3 work zones with cyclists within 3s','Find 3 work zones with cyclists within 1s at night']){
+ assert.equal(parseExample(bad),null)
+}
+for(const [text,task,gap,budget] of [
+ ['Find 3 work zones with cyclists within 1 second','Cyclist',1,3],
+ ['Find 4 work zones with pedestrians within 0.5 seconds','Pedestrian',0.5,4],
+ ['Find 3 work zones with pedestrians or cyclists within 2 seconds','Both',2,3]
+]){
+ assert.deepEqual(parseExample(text),{task,budget,gap})
+ const q=pick(task,'Rare first',budget,gap)
+ assert.ok(q.length>0&&q.length<=budget)
+ assert.equal(q.length,new Set(q.map(r=>r.drive)).size)
+ assert.ok(q.every(r=>r.gap<=gap&&(task==='Both'||r.user===task)))
+}
+const bundle=fs.readdirSync('docs/assets').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync('docs/assets/'+f,'utf8')).join('')
+for(const term of ['v0.15.0','Find clips','traffic beacons','123.52','60 FPS'])assert.ok(bundle.includes(term),term)
+console.log('v0.15.0 search examples, interval limits and public measurements verified')
