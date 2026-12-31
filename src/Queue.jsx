@@ -27,7 +27,7 @@ export function Queue(){
   <form className="sceneSearch" onSubmit={e=>{e.preventDefault();search(phrase)}}>
     <label htmlFor="phrase">Search the example drives</label>
     <div><input id="phrase" type="search" required maxLength={140} value={phrase} onChange={e=>{type(e.target.value);warn('')}} placeholder={example}/><button type="submit">Find clips <ChevronRight size={18}/></button></div>
-    <div className="suggestions"><button type="button" onClick={()=>search(example)}>Cyclists within 1 s</button><button type="button" onClick={()=>search('Find 4 work zones with pedestrians within 0.5 seconds')}>Pedestrians within 0.5 s</button>
+    <div className="suggestions"><button type="button" onClick={()=>search('Can you find five construction zones with people on foot within 500 ms?')}>Try plain English</button><button type="button" onClick={()=>search(example)}>Cyclists within 1 s</button><button type="button" onClick={()=>search('Find 4 work zones with pedestrians within 0.5 seconds')}>Pedestrians within 0.5 s</button>
     <button type="button" onClick={()=>search('Find 3 work zones with pedestrians or cyclists within 2 seconds')}>All road users</button></div>
     {error&&<p role="alert">{error}</p>}
   </form>

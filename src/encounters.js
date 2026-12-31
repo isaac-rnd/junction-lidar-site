@@ -32,7 +32,14 @@ export function pick(task,order,budget,maxGap=2){
 }
 
 export function parseExample(input){
- const match=/^(?:find |show )?([2-5]) (?:rare )?(?:work zones?|roadworks) with (pedestrians? or cyclists?|pedestrians?|cyclists?) within (0(?:\.\d+)?|1(?:\.\d+)?|2(?:\.0+)?) ?(?:s|seconds?)$/.exec(input.trim().toLowerCase().replace(/\s+/g,' '))
+ const numbers={two:2,three:3,four:4,five:5,one:1}
+ const phrase=input.trim().toLowerCase().replace(/\s+/g,' ').replace(/\?$/,'')
+  .replace(/^(?:can|could) you /,'').replace(/^show me /,'show ')
+  .replace(/\b(one|two|three|four|five)\b/g,v=>numbers[v])
+  .replace(/\bconstruction (?:sites?|zones?)\b/,'work zones')
+  .replace(/\bpeople on foot\b/,'pedestrians').replace(/\bbicycle riders?\b/,'cyclists')
+  .replace(/\b(\d+) ?(?:ms|milliseconds)\b/,(_,n)=>Number(n)/1000+' seconds')
+ const match=/^(?:find |show )?([2-5]) (?:rare )?(?:work zones?|roadworks) with (pedestrians? or cyclists?|pedestrians?|cyclists?) within (0(?:\.\d+)?|1(?:\.\d+)?|2(?:\.0+)?) ?(?:s|seconds?)$/.exec(phrase)
  if(!match)return null
  const [,number,person,gap]=match
  return {task:person.includes(' or ')?'Both':person.startsWith('cyclist')?'Cyclist':'Pedestrian',budget:+number,gap:+gap}

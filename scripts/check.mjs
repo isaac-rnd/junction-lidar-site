@@ -43,3 +43,15 @@ for(const term of ['v0.15.0','Find clips','traffic beacons','123.52','60 FPS'])a
 console.log('v0.15.0 search examples, interval limits and public measurements verified')
 for(const term of ['v0.16.0','Scenario intelligence','Ten million intervals','60.01','174300','120.256'])assert.ok(bundle.includes(term),term)
 console.log('Search comparison and live texture measurements present')
+import {sets,compareModel} from '../src/regression.js'
+assert.deepEqual(parseExample('Can you find five construction zones with people on foot within 500 ms?'),{task:'Pedestrian',budget:5,gap:0.5})
+assert.equal(parseExample('Find 4 construction zones with cyclists within 2100 ms'),null)
+for(const g of sets)for(const name of ['Expanded','Dual']){
+ const r=compareModel(g,name)
+ assert.equal(r.lost+r.retained,g.standard[0])
+ assert.equal(r.missed+r.gained+r.retained+r.lost,g.total)
+ assert.ok(r.missed>=0 && r.gained>=0)
+}
+assert.equal(compareModel(sets[0],'Dual').gained,18)
+for(const term of ['v0.17.0','Which detections changed','71.28','3,598','31.5 ms'])assert.ok(bundle.includes(term),term)
+console.log('v0.17 plain English example, paired model changes and measurements verified')

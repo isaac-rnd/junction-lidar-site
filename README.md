@@ -6,6 +6,10 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Current release
 
+v0.17.0 adds a [paired beacon comparison](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks), a plain English search example, the million-vector benchmark, paired temporal alerts and three one-minute offscreen checks. The site reports research aggregates and runs the synthetic queue locally. The desktop workflow accepts paired pilot reports. The site accepts no customer data.
+
+## Previous release
+
 v0.16.0 adds an interactive comparison of three real SQLite searches over ten million generated metadata intervals, a camera similarity walkthrough, two perception audits and live offscreen timings. The dashboard switches between recorded results. No recordings, learned parameters or review decisions are included. The desktop product runs image retrieval locally. Its 30-minute on-screen target remains unverified. See the [comparison](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks).
 
 ## Develop
