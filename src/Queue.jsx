@@ -6,6 +6,7 @@ import results from './v14.json'
 export function Queue(){
  const [task,filter]=useState('Both'),[order,sort]=useState('Rare first'),[budget,limit]=useState(3),[key,choose]=useState('')
  const rows=pick(task,order,budget)
+ const combinations=new Set(rows.map(r=>r.signature)).size
  const chosen=rows.find(r=>r.id===key)??rows[0]
  const controls=[['Road user',task,filter,['Both','Cyclist','Pedestrian']],['Order',order,sort,['Rare first','Drive and time']],['Clip budget',budget,v=>limit(+v),[2,3,4,5]]]
  const {gear,user,drive,start,end,actor,frequency,frames,gap}=chosen
@@ -16,7 +17,7 @@ export function Queue(){
   <p>Pick a budget for {events.length} work-zone encounters across eight drives. Take one clip per drive. Switch the order to see how often the same combination comes up.</p>
   <div className="queryStrip">{controls.map(([name,value,set,options])=><label key={name}>{name}
    <select value={value} onChange={e=>{choose('');set(e.target.value)}}>{options.map(o=><option key={o}>{o}</option>)}</select>
-  </label>)}<output aria-live="polite">{new Set(rows.map(r=>r.signature)).size} combinations in {rows.length} clips</output></div>
+  </label>)}<output aria-live="polite">{combinations} {combinations===1?'combination':'combinations'} in {rows.length} clips</output></div>
   <div className="picks"><div>{rows.map((r,i)=><button key={r.id} onClick={()=>choose(r.id)} aria-pressed={chosen.id===r.id}>
     <span>0{i+1}</span><div><strong>{r.signature}</strong><small>{r.drive} · {r.start} s</small></div><ChevronRight size={18}/>
    </button>)}</div>
@@ -33,12 +34,12 @@ export function Queue(){
 }
 
 export function Evidence(){
- const {query,latency,models}=results
+ const {query,repeat,latency,models}=results
  return <div className="evidence14">
   <div className="eyebrow"><b/> Measurements &nbsp; / &nbsp; v0.14.0</div>
   <h2>From one million events to 20 clips.</h2>
   <div className="grid stats">{[[query+' ms','median search time'],['20 / 20','distinct combinations in the queue'],[latency+' ms','p95 offscreen GPU worker time']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
-  <p className="note">We indexed one million synthetic intervals from 1,000 simulated drives. Of 83,193 matches, a budget of 20 with a two-clip cap per drive produced 20 combinations across 19 drives. Drive order gave nine combinations. Five searches timed the local index only. Sensor processing and human review were separate.</p>
+  <p className="note">We indexed one million synthetic intervals from 1,000 simulated drives. Of 83,193 matches, a budget of 20 with a two-clip cap per drive produced 20 combinations across 19 drives. Drive order gave nine combinations. Median search time was {query} ms on the first build and {repeat} ms on a second build that also returned the recording list. Each median covers five local searches. Timings exclude sensor processing, the Studio library load and human review.</p>
   <p className="note detail">On an RX 560X, the compact detector processed 30 paired KITTI scans four times. The worker timing excludes queuing, interprocess transfer and display. <strong>There is no 30-minute on-screen result for v0.14.0.</strong></p>
   <h3>What the detector missed</h3>
   <p>The compact model made fewer extra proposals and missed more labeled objects. The original detector remains the default.</p>
