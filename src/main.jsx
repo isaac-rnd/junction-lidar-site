@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,BookOpen,Play,Pause,CarFront,PersonStanding,Bike,TrafficCone,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
 import {scenes,renderCloud,point,actor,distance} from './cloud.js'
 import {Corridor} from './Corridor.jsx'
+import {Intelligence} from './Intelligence.jsx'
 import {Findings} from './Findings.jsx'
 import {Queue,Evidence} from './Queue.jsx'
 import trial from './measures.json'
@@ -44,9 +45,9 @@ function Replay(){
  return <><main className="wrap">
   <div className="hero">
    <div className="intro">
-    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.15.0</div>
+    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.16.0</div>
     <h1>Find rare events.<br/><em>Review by clip.</em></h1>
-    <p>Find work zones with pedestrians or cyclists across recorded drives. Set a time gap, inspect synchronized LiDAR and camera evidence, then save confirmed encounters for regression testing.</p>
+    <p>Find work zones with pedestrians or cyclists. Compare similar scenes across drives, inspect camera and LiDAR evidence, and turn confirmed encounters into regression tests.</p>
     <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#queue"><BookOpen/> Try a search</a></div>
    </div>
    <div className="visual" id="demo">
@@ -159,7 +160,7 @@ const questions=['Identify one costly review task and a baseline time.','Confirm
 function Pilot(){
  const [checked,set]=useState({})
  const count=Object.values(checked).filter(Boolean).length
- const brief=['Junction LiDAR 0.15.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
+ const brief=['Junction LiDAR 0.16.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
  ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Review budget ______   Per drive cap ______','Verified distinct encounters per reviewer-hour ______','Precision at budget ______   Extra proposals per hour ______','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
  return <section className="wrap pilot" id="pilot"><div>
   <div className="eyebrow"><b/> Commercial pilot &nbsp; / &nbsp; Windows</div>
@@ -187,6 +188,9 @@ function WorkzoneScores(){
  <p>“Extra” includes unclassified regions, barriers without corresponding labels and class errors. These selected images cannot establish a clear-road false-alarm rate. Barrier types and lane closures still need independently labeled sequences.</p></>
 }
 const topics=[
+ ['Scenario intelligence · v0.16.0',<><p>In the prepared desktop demo, open Start-Discovery-Demo.cmd. Select Visually similar on a work-zone candidate to see pending clips from other recordings. Inspect the camera and LiDAR together. A high visual score can reflect the background or lighting.</p>
+ <p>Open Suggest next reviews to sample different scenes. After positive and negative examples of an event type are available, the assistant prioritizes cases near the learned decision boundary. Corrected labels count against the original proposal. Save coverage exports local totals by drive. Keep an independent reference pass to measure missed events.</p>
+ <p>Optional GPU profiles include an expanded beacon checkpoint and a higher-resolution road-user input. The original settings remain available. <a href="#benchmarks">Compare the measurements</a>.</p></>],
  ['Search and batch mining · v0.15.0',<><p>Try the <a href="#queue">synthetic search</a> with a road user, a clip budget of 2–5 and a gap of 0–2 seconds. In the Windows app, open Find rare events. You can also specify equipment, distance and consecutive scans. Unrecognized words produce a search error.</p>
  <pre>{`Find 5 rare work zones with pedestrians within 1 second at least 3 scans, 2 per drive`}</pre>
  <p>Inspect the zone and the linked road user. Accept both markers to include a compound result in the regression manifest. Export uses the original search budget and records the recording, times and review revisions. Store the source recordings separately.</p>
@@ -262,7 +266,7 @@ function RunChart(){
 function App(){
  return <><Header/><Replay/>
   <section className="wrap" id="benchmarks">
-   <Findings/><Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
+   <Intelligence/><Findings/><Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
    <h2>30 minutes of 1080p replay.</h2>
    <div className="grid stats">{[[trial.submission_fps.toFixed(2)+' FPS','submitted by the application'],[ms(trial.request_to_ready_ms[1]),'p95 time to a live result'],[ms(partial.request_to_display_ms[1]),'p95 to display on the foreground subset']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
    <p className="note"><strong>Uninterrupted 60 FPS was not verified.</strong> The viewer was inactive for {(trial.inactive_seconds/60).toFixed(1)} minutes. The Windows display check returned {trial.display}. The application submitted {number(trial.submissions)} frames on the Vega 8, including {number(trial.ready)} with a matching live result from the RX 560X. {trial.minutes_fully_active} of 30 minutes had uninterrupted foreground focus.</p>

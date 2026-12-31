@@ -41,3 +41,5 @@ for(const [text,task,gap,budget] of [
 const bundle=fs.readdirSync('docs/assets').filter(f=>f.endsWith('.js')).map(f=>fs.readFileSync('docs/assets/'+f,'utf8')).join('')
 for(const term of ['v0.15.0','Find clips','traffic beacons','123.52','60 FPS'])assert.ok(bundle.includes(term),term)
 console.log('v0.15.0 search examples, interval limits and public measurements verified')
+for(const term of ['v0.16.0','Scenario intelligence','Ten million intervals','60.01','174300','120.256'])assert.ok(bundle.includes(term),term)
+console.log('Search comparison and live texture measurements present')

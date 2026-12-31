@@ -4,6 +4,10 @@
 
 This repository contains the React product page, synthetic playback and field guide. The native application is private. All scene geometry is generated locally in `src/cloud.js`. The demo uses no recordings, engine binaries, weights or external requests.
 
+## Current release
+
+v0.16.0 adds an interactive comparison of three real SQLite searches over ten million generated metadata intervals, a camera similarity walkthrough, two perception audits and live offscreen timings. The dashboard switches between recorded results. No recordings, learned parameters or review decisions are included. The desktop product runs image retrieval locally. Its 30-minute on-screen target remains unverified. See the [comparison](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks).
+
 ## Develop
 
 The v0.15.0 search demo accepts a small English grammar with 2–5 clips, a pedestrian or cyclist filter and a gap from 0 to 2 seconds. Frequency is computed after filtering. The demo runs entirely in the browser. The Windows application also supports distance and tracking filters, GPU batch processing and reviewed regression manifests.
