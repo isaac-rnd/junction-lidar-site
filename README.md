@@ -1,5 +1,7 @@
 # Junction LiDAR site
 
+Version 0.21.0 shows first-pass and final search agreement, a separate camera-box comparison, blocked-lane cues and a 30-minute replay chart. The aggregate data in src/release21.json comes from the private engine’s release check. The 100M run uses generated binary signatures. On-screen performance, full-drive lane closure accuracy and human savings remain unmeasured.
+
 Version 0.20.0 compares ten-million-event synthetic queries, two input resolutions with an optional size filter, and three replay schedules. The public page includes aggregate research results only. The desktop workspace retains private searches and accepted collections locally.
 
 Version 0.19.0 adds recording coverage, grouped alert counts, projected center matches, search speed and two GPU workloads. The interactive results use the reviewed aggregate summary in src/release19.json. The two additional drives use a camera-only evaluation with projected labels. Keep it separate from the earlier synchronized tests.
@@ -8,7 +10,7 @@ Version 0.19.0 adds recording coverage, grouped alert counts, projected center m
 
 This repository contains the React product page, synthetic playback and field guide. The native application is private. All scene geometry is generated locally in `src/cloud.js`. The demo uses no recordings, engine binaries, weights or external requests.
 
-## Current release
+## Earlier studies
 
 v0.18.0 adds a [temporal review dashboard](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks) with input and class controls. It compares the same six KITTI presence windows before and after grouping. A separate million-event test used generated camera, geometry and text vectors. No study of human savings was performed. The desktop guide covers incremental indexing and model checks.
 

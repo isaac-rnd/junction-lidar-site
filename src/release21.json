@@ -1,0 +1,365 @@
+{
+  "version": "0.21.0",
+  "search": {
+    "guard": {
+      "bytes": 12369248756,
+      "batch_s": null,
+      "all": {
+        "total": 160,
+        "under": 16,
+        "median": 135.71,
+        "maximum": 182481.276,
+        "first": 143,
+        "final": 160
+      },
+      "known": {
+        "total": 128,
+        "under": 16,
+        "median": 130.138,
+        "maximum": 179.742,
+        "first": 128,
+        "final": 128
+      },
+      "unrelated": {
+        "total": 32,
+        "under": 0,
+        "median": 179423.931,
+        "maximum": 182481.276,
+        "first": 15,
+        "final": 32
+      }
+    },
+    "repeat": {
+      "bytes": 14401440133,
+      "batch_s": 64.824,
+      "all": {
+        "total": 160,
+        "under": 20,
+        "median": 26.274,
+        "maximum": 87.871,
+        "first": 133,
+        "final": 160
+      },
+      "known": {
+        "total": 128,
+        "under": 16,
+        "median": 24.185,
+        "maximum": 87.871,
+        "first": 128,
+        "final": 128
+      },
+      "unrelated": {
+        "total": 32,
+        "under": 4,
+        "median": 31.117,
+        "maximum": 35.27,
+        "first": 5,
+        "final": 32
+      }
+    },
+    "local": {
+      "events": 111,
+      "drives": 3,
+      "reference": 444,
+      "guarded": 444,
+      "signatures": 182,
+      "reranked": 417,
+      "shortlist_per_drive": 16,
+      "synthetic": false
+    }
+  },
+  "people": {
+    "fine": {
+      "refs": 46,
+      "hits": 33,
+      "boxes": 622,
+      "small": 8,
+      "small_hits": 8,
+      "windows": 6,
+      "missed": 0,
+      "extra": 15,
+      "cyclists": 159,
+      "cyclist_refs": 165
+    },
+    "temporal": {
+      "refs": 46,
+      "hits": 31,
+      "boxes": 518,
+      "small": 8,
+      "small_hits": 8,
+      "windows": 6,
+      "missed": 0,
+      "extra": 14,
+      "cyclists": 159,
+      "cyclist_refs": 165
+    },
+    "small_only": {
+      "refs": 46,
+      "hits": 32,
+      "boxes": 540,
+      "small": 8,
+      "small_hits": 8,
+      "windows": 6,
+      "missed": 0,
+      "extra": 14,
+      "cyclists": 159,
+      "cyclist_refs": 165
+    }
+  },
+  "tracking": {
+    "fine": {
+      "references": 616,
+      "matched": 399,
+      "extra": 205,
+      "ignored": 419,
+      "small": 52,
+      "small_hits": 13
+    },
+    "small_only": {
+      "references": 616,
+      "matched": 399,
+      "extra": 197,
+      "ignored": 408,
+      "small": 52,
+      "small_hits": 13
+    }
+  },
+  "work": {
+    "positive": 11,
+    "negative": 24,
+    "workzone_images": 35,
+    "with_proposal": 29,
+    "tp": 5,
+    "fp": 8,
+    "tn": 16,
+    "fn": 6
+  },
+  "replay": {
+    "frames": 108000,
+    "seconds": 1799.9915,
+    "fps": 60.0003,
+    "workers": 17399,
+    "worker_p95": 62.73,
+    "peak": 1034361,
+    "late": 15028,
+    "synced": 107737,
+    "worst_late": 348.454,
+    "gap": 302.503,
+    "images": 3919,
+    "minutes": [
+      {
+        "late": 895,
+        "synced": 3599,
+        "gap": 40.613,
+        "images": 47,
+        "fps": 60.008
+      },
+      {
+        "late": 232,
+        "synced": 3551,
+        "gap": 72.631,
+        "images": 50,
+        "fps": 59.996
+      },
+      {
+        "late": 2118,
+        "synced": 3561,
+        "gap": 131.228,
+        "images": 44,
+        "fps": 59.996
+      },
+      {
+        "late": 1055,
+        "synced": 3595,
+        "gap": 121.369,
+        "images": 81,
+        "fps": 60.01
+      },
+      {
+        "late": 862,
+        "synced": 3598,
+        "gap": 95.686,
+        "images": 141,
+        "fps": 59.99
+      },
+      {
+        "late": 1012,
+        "synced": 3592,
+        "gap": 86.465,
+        "images": 142,
+        "fps": 60.004
+      },
+      {
+        "late": 1045,
+        "synced": 3537,
+        "gap": 167.394,
+        "images": 131,
+        "fps": 59.994
+      },
+      {
+        "late": 972,
+        "synced": 3576,
+        "gap": 109.508,
+        "images": 140,
+        "fps": 60.011
+      },
+      {
+        "late": 813,
+        "synced": 3598,
+        "gap": 58.928,
+        "images": 141,
+        "fps": 59.999
+      },
+      {
+        "late": 712,
+        "synced": 3599,
+        "gap": 78.494,
+        "images": 142,
+        "fps": 60.003
+      },
+      {
+        "late": 591,
+        "synced": 3600,
+        "gap": 73.701,
+        "images": 143,
+        "fps": 59.993
+      },
+      {
+        "late": 670,
+        "synced": 3589,
+        "gap": 77.158,
+        "images": 142,
+        "fps": 60.0
+      },
+      {
+        "late": 487,
+        "synced": 3600,
+        "gap": 59.234,
+        "images": 142,
+        "fps": 60.004
+      },
+      {
+        "late": 13,
+        "synced": 3600,
+        "gap": 36.033,
+        "images": 144,
+        "fps": 60.0
+      },
+      {
+        "late": 26,
+        "synced": 3600,
+        "gap": 53.024,
+        "images": 144,
+        "fps": 60.001
+      },
+      {
+        "late": 17,
+        "synced": 3600,
+        "gap": 40.452,
+        "images": 144,
+        "fps": 60.0
+      },
+      {
+        "late": 17,
+        "synced": 3600,
+        "gap": 37.552,
+        "images": 144,
+        "fps": 59.999
+      },
+      {
+        "late": 159,
+        "synced": 3585,
+        "gap": 302.503,
+        "images": 142,
+        "fps": 59.995
+      },
+      {
+        "late": 954,
+        "synced": 3585,
+        "gap": 65.942,
+        "images": 143,
+        "fps": 60.002
+      },
+      {
+        "late": 552,
+        "synced": 3600,
+        "gap": 43.453,
+        "images": 143,
+        "fps": 60.0
+      },
+      {
+        "late": 610,
+        "synced": 3600,
+        "gap": 50.681,
+        "images": 144,
+        "fps": 60.001
+      },
+      {
+        "late": 810,
+        "synced": 3581,
+        "gap": 136.748,
+        "images": 140,
+        "fps": 60.003
+      },
+      {
+        "late": 261,
+        "synced": 3600,
+        "gap": 35.817,
+        "images": 144,
+        "fps": 59.998
+      },
+      {
+        "late": 16,
+        "synced": 3600,
+        "gap": 83.706,
+        "images": 143,
+        "fps": 60.001
+      },
+      {
+        "late": 0,
+        "synced": 3600,
+        "gap": 22.478,
+        "images": 144,
+        "fps": 60.0
+      },
+      {
+        "late": 0,
+        "synced": 3600,
+        "gap": 22.721,
+        "images": 144,
+        "fps": 60.0
+      },
+      {
+        "late": 32,
+        "synced": 3598,
+        "gap": 62.578,
+        "images": 143,
+        "fps": 60.001
+      },
+      {
+        "late": 82,
+        "synced": 3594,
+        "gap": 298.102,
+        "images": 143,
+        "fps": 60.0
+      },
+      {
+        "late": 7,
+        "synced": 3599,
+        "gap": 26.108,
+        "images": 140,
+        "fps": 60.001
+      },
+      {
+        "late": 8,
+        "synced": 3600,
+        "gap": 41.279,
+        "images": 144,
+        "fps": 60.001
+      }
+    ]
+  },
+  "presented_fps": null,
+  "human_savings": null,
+  "full_drive_closure_accuracy": null
+}

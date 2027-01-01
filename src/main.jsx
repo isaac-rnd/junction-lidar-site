@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,BookOpen,Play,Pause,CarFront,PersonStanding,Bike,TrafficCone,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
 import {scenes,renderCloud,point,actor,distance} from './cloud.js'
 import {Corridor} from './Corridor.jsx'
+import {Coverage} from './Coverage.jsx'
 import {Enterprise} from './Enterprise.jsx'
 import {Reliability} from './Reliability.jsx'
 import {Alerts} from './Alerts.jsx'
@@ -12,6 +13,7 @@ import {Findings} from './Findings.jsx'
 import {Queue,Evidence} from './Queue.jsx'
 import trial from './measures.json'
 import './style.css'
+import './coverage.css'
 
 const git='https://github.com/isaac-rnd/junction-lidar-site'
 const icons=[CarFront,PersonStanding,Bike,TrafficCone]
@@ -49,7 +51,7 @@ function Replay(){
  return <><main className="wrap">
   <div className="hero">
    <div className="intro">
-    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.20.0</div>
+    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.21.0</div>
     <h1>Find rare events.<br/><em>Review by clip.</em></h1>
     <p>Find work zones with pedestrians or cyclists. Match clips across drives using camera images, LiDAR geometry and text. Save repeatable searches and freeze reviewed clips for the next model comparison.</p>
     <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#queue"><BookOpen/> Try a search</a></div>
@@ -164,8 +166,8 @@ const questions=['Identify one costly review task and a baseline time.','Confirm
 function Pilot(){
  const [checked,set]=useState({})
  const count=Object.values(checked).filter(Boolean).length
- const brief=['Junction LiDAR 0.20.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
- ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Review budget ______   Per drive cap ______','Verified distinct encounters per reviewer-hour ______','Precision at budget ______   Extra proposals per hour ______','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
+ const brief=['Junction LiDAR 0.21.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
+ ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Search mode ______   Worker count ______','Unfamiliar queries ______   Shared results at eight ______','First results (ms) ______   Complete results (ms) ______','Review budget ______   Per drive cap ______','Verified distinct encounters per reviewer-hour ______','Precision at budget ______   Extra proposals per hour ______','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
  return <section className="wrap pilot" id="pilot"><div>
   <div className="eyebrow"><b/> Commercial pilot &nbsp; / &nbsp; Windows</div>
   <h2>Start with one<br/><em>review task.</em></h2>
@@ -192,6 +194,9 @@ function WorkzoneScores(){
  <p>“Extra” includes unclassified regions, barriers without corresponding labels and class errors. These selected images cannot establish a clear-road false-alarm rate. Barrier types and lane closures still need independently labeled sequences.</p></>
 }
 const topics=[
+ ['Search across workers · v0.21.0',<><p>In Studio, open Find rare events and choose a search engine under Search by example. Click Match scene next to a clip. Full scan checks all events. Local parallel divides drives across this computer. Distributed workers requires an administrator to configure a private query share and matching drive partitions.</p>
+ <p>Hold the recording set and review decisions fixed. Check that each mode returns the same events as Full scan. A missing worker stops the search. Test unfamiliar scenes separately and record the time until all results arrive.</p>
+ <p>For blocked lanes, review complete recordings and include work zones where traffic flows normally. <a href="https://www.cvlibs.net/datasets/kitti/eval_tracking.php">KITTI tracking</a> and <a href="https://www.cs.cmu.edu/~roadwork/">ROADWork</a> supplied research labels. Human savings remain unmeasured.</p></>],
  ['Build a regression collection · v0.20.0',<><p>In Studio, open Find rare events. Set the encounter, review budget and per-drive cap. Under Saved searches and regression collections, give the filters a name and choose Save search. Reopen it to run against the latest library.</p><p>Review the required markers, including the linked road user where applicable. Use a separate name and choose Freeze accepted. Open the collection to inspect its coverage or download the original manifest. If a report has changed, verify the source before replay.</p></>],
  ['Check coverage · v0.19.0',<><p>In Studio, open Find rare events and expand Review repeated and isolated alerts. Choose Tracked equipment with road user to see camera observations shared by a pedestrian or cyclist and a persistent equipment track. Check the clip before calling it a lane closure.</p><p>Under Pilot dashboard, choose Compare regression trends. Open numbered paired reports that share the same labels and tolerance. Check the missed windows on each drive, including those missed by both models.</p></>],
  ['Search by example · v0.18.0',<><p>In the desktop demo, open Find rare events. Choose Match scene next to a clip. Studio builds a local index in the background and reuses unchanged drives on the next refresh. Add a phrase such as “a person riding a bicycle” to replace the text part of the example. Compare the same search using a single sensor or all three signals.</p>
@@ -278,6 +283,8 @@ function RunChart(){
 function App(){
  return <><Header/><Replay/>
   <section className="wrap" id="benchmarks">
+   <Coverage/>
+   <details className="archive21"><summary>Earlier studies · v0.13.0 to v0.20.0 <ChevronDown aria-hidden="true"/></summary>
    <Enterprise/><Reliability/><Alerts/><Regression/><Intelligence/><Findings/><Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
    <h2>30 minutes of 1080p replay.</h2>
    <div className="grid stats">{[[trial.submission_fps.toFixed(2)+' FPS','submitted by the application'],[ms(trial.request_to_ready_ms[1]),'p95 time to a live result'],[ms(partial.request_to_display_ms[1]),'p95 to display on the foreground subset']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
@@ -286,6 +293,7 @@ function App(){
    <p className="note detail">Windows provided no matching presentation ID for {number(partial.no_feedback)} submissions. Gaps in background feedback crossed a discontinuity in the source recording. The application also skipped {partial.skipped_submitted_scans} scans. The longest measured sequence of consecutive foreground frames with matching results lasted about 58 seconds.</p>
    <p className="note detail">Of {number(trial.packets)} sensor packets, {number(partial.foreground_packets)} had usable foreground timing from request to first display. Of those, {number(partial.under_100ms)} took under 100 ms and {number(partial.foreground_packets-partial.under_100ms)} took at least 100 ms. The maximum measured delay was {ms(partial.request_to_display_ms[2])}. The remaining {number(trial.packets-partial.foreground_packets)} lack a verified latency.</p>
    <p className="note detail">The test repeated two minutes of KITTI data from three drives 15 times at about 9.6 sensor updates per second. It measured live road-user inference. The imported-clip and work-zone tests ran separately.</p>
+   </details>
   </section>
   <div className="light"><section className="wrap docs" id="docs"><div><div className="eyebrow"><b/> Field guide</div><h2>Documentation</h2></div><div>
    {topics.map(([title,content],i)=><details key={title} open={i===0}><summary>{title}<ChevronDown/></summary>{content}</details>)}
