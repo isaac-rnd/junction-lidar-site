@@ -1,5 +1,7 @@
 # Junction LiDAR site
 
+Version 0.19.0 adds recording coverage, grouped alert counts, projected center matches, search speed and two GPU workloads. The interactive results use the reviewed aggregate summary in src/release19.json. The two additional drives use a camera-only evaluation with projected labels. Keep it separate from the earlier synchronized tests.
+
 [Open the public site](https://isaac-rnd.github.io/junction-lidar-site/)
 
 This repository contains the React product page, synthetic playback and field guide. The native application is private. All scene geometry is generated locally in `src/cloud.js`. The demo uses no recordings, engine binaries, weights or external requests.

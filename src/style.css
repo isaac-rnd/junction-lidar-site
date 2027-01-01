@@ -201,6 +201,14 @@ nav{gap:clamp(17px,2.4vw,39px)}
 .research15 .auditTable td:first-child{padding-right:16px}
 @media(max-width:560px){.sceneSearch>div:first-of-type>button{justify-content:center;width:100%}.sceneSearch input{padding-inline:10px}.suggestions button{font-size:12px;padding:9px}}
 .discovery16>p{max-width:940px}
+.review19 .values16{margin:26px 0}
+.spatial19{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--line);padding:24px 0 10px}
+.spatial19 span{float:right;font:14px 'IBM Plex Mono',monospace;color:var(--mint)}
+.spatial19 small{color:#adc4cc}
+.meter19{margin:12px 0 7px;border-radius:4px;height:9px;overflow:hidden;background:#2a414e}
+.meter19 i{display:block;background:var(--mint);height:100%}
+.review19 .notes17 b{color:var(--mint)}
+@media(max-width:680px){.spatial19{grid-template-columns:1fr}}
 .plot18{padding:0!important;margin:0!important}
 .report18 .legend18,.report18 .bar18{display:flex;align-items:center;gap:15px}
 .report18 .legend18{flex-wrap:wrap;font-size:13px;margin:14px 0 24px;color:#d3e1e6}

@@ -1,0 +1,121 @@
+{
+  "version": "0.19.0",
+  "ranks": [
+    {
+      "name": "search",
+      "ms": 364.327,
+      "overlap": 39
+    },
+    {
+      "name": "shortlist",
+      "ms": 280.697,
+      "overlap": 38
+    },
+    {
+      "name": "ranked",
+      "ms": 45.201,
+      "overlap": 39
+    },
+    {
+      "name": "verified",
+      "ms": 46.027,
+      "overlap": 39
+    }
+  ],
+  "routes": [
+    {
+      "drive": "0005",
+      "kind": "pedestrian",
+      "frames": 154,
+      "refs": 19,
+      "hits": 10,
+      "boxes": 147,
+      "windows": 2,
+      "lost": 0,
+      "missed": 0,
+      "before": 13,
+      "after": 4,
+      "isolated": 3
+    },
+    {
+      "drive": "0005",
+      "kind": "cyclist",
+      "frames": 154,
+      "refs": 154,
+      "hits": 140,
+      "boxes": 148,
+      "windows": 1,
+      "lost": 0,
+      "missed": 0,
+      "before": 4,
+      "after": 3,
+      "isolated": 0
+    },
+    {
+      "drive": "0013",
+      "kind": "pedestrian",
+      "frames": 144,
+      "refs": 0,
+      "hits": 0,
+      "boxes": 9,
+      "windows": 0,
+      "lost": 0,
+      "missed": 0,
+      "before": 6,
+      "after": 2,
+      "isolated": 3
+    },
+    {
+      "drive": "0013",
+      "kind": "cyclist",
+      "frames": 144,
+      "refs": 0,
+      "hits": 0,
+      "boxes": 0,
+      "windows": 0,
+      "lost": 0,
+      "missed": 0,
+      "before": 0,
+      "after": 0,
+      "isolated": 0
+    }
+  ],
+  "runs": [
+    {
+      "period": 250,
+      "mined": 233,
+      "proposals": 68,
+      "frames": 3600,
+      "seconds": 59.9919,
+      "offscreen_fps": 60.008,
+      "peak_points": 1034361,
+      "matched_frames": 3599,
+      "packets": 577,
+      "packets_with_result": 577,
+      "jobs": 579,
+      "late": 26,
+      "longest_gap_ms": 61.274,
+      "worst_lateness_ms": 64.951,
+      "worker_p95_ms": 53.788
+    },
+    {
+      "period": 500,
+      "mined": 118,
+      "proposals": 11,
+      "frames": 3600,
+      "seconds": 59.9915,
+      "offscreen_fps": 60.008,
+      "peak_points": 1034361,
+      "matched_frames": 3599,
+      "packets": 577,
+      "packets_with_result": 577,
+      "jobs": 579,
+      "late": 23,
+      "longest_gap_ms": 42.316,
+      "worst_lateness_ms": 37.159,
+      "worker_p95_ms": 50.162
+    }
+  ],
+  "human_savings": null,
+  "presented_fps": null
+}
