@@ -1,0 +1,387 @@
+{
+  "version": "0.20.0",
+  "scale": {
+    "scale": {
+      "all": {
+        "median": 256.408,
+        "max": 396.247,
+        "under": 0,
+        "queries": 20,
+        "shared": 143
+      },
+      "clustered": {
+        "median": 254.733,
+        "max": 396.247,
+        "under": 0,
+        "queries": 16,
+        "shared": 128
+      },
+      "unrelated": {
+        "median": 299.717,
+        "max": 353.286,
+        "under": 0,
+        "queries": 4,
+        "shared": 15
+      }
+    },
+    "adaptive": {
+      "all": {
+        "median": 71.668,
+        "max": 360.426,
+        "under": 15,
+        "queries": 20,
+        "shared": 143
+      },
+      "clustered": {
+        "median": 70.797,
+        "max": 360.426,
+        "under": 15,
+        "queries": 16,
+        "shared": 128
+      },
+      "unrelated": {
+        "median": 263.842,
+        "max": 318.457,
+        "under": 0,
+        "queries": 4,
+        "shared": 15
+      }
+    }
+  },
+  "traffic": {
+    "standard": [
+      {
+        "route": "0005",
+        "kind": "pedestrian",
+        "frames": 154,
+        "refs": 19,
+        "hit": 10,
+        "boxes": 147,
+        "windows": 2,
+        "extra": 4,
+        "missed": 0
+      },
+      {
+        "route": "0005",
+        "kind": "cyclist",
+        "frames": 154,
+        "refs": 154,
+        "hit": 140,
+        "boxes": 148,
+        "windows": 1,
+        "extra": 3,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "pedestrian",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 9,
+        "windows": 0,
+        "extra": 2,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "cyclist",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "pedestrian",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 216,
+        "windows": 0,
+        "extra": 5,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "cyclist",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0056",
+        "kind": "pedestrian",
+        "frames": 294,
+        "refs": 27,
+        "hit": 12,
+        "boxes": 48,
+        "windows": 2,
+        "extra": 5,
+        "missed": 0
+      },
+      {
+        "route": "0056",
+        "kind": "cyclist",
+        "frames": 294,
+        "refs": 11,
+        "hit": 3,
+        "boxes": 3,
+        "windows": 1,
+        "extra": 0,
+        "missed": 0
+      }
+    ],
+    "fine": [
+      {
+        "route": "0005",
+        "kind": "pedestrian",
+        "frames": 154,
+        "refs": 19,
+        "hit": 10,
+        "boxes": 260,
+        "windows": 2,
+        "extra": 2,
+        "missed": 0
+      },
+      {
+        "route": "0005",
+        "kind": "cyclist",
+        "frames": 154,
+        "refs": 154,
+        "hit": 154,
+        "boxes": 172,
+        "windows": 1,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "pedestrian",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 16,
+        "windows": 0,
+        "extra": 3,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "cyclist",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "pedestrian",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 211,
+        "windows": 0,
+        "extra": 5,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "cyclist",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0056",
+        "kind": "pedestrian",
+        "frames": 294,
+        "refs": 27,
+        "hit": 23,
+        "boxes": 135,
+        "windows": 2,
+        "extra": 5,
+        "missed": 0
+      },
+      {
+        "route": "0056",
+        "kind": "cyclist",
+        "frames": 294,
+        "refs": 11,
+        "hit": 5,
+        "boxes": 5,
+        "windows": 1,
+        "extra": 0,
+        "missed": 0
+      }
+    ],
+    "large": [
+      {
+        "route": "0005",
+        "kind": "pedestrian",
+        "frames": 154,
+        "refs": 19,
+        "hit": 10,
+        "boxes": 196,
+        "windows": 2,
+        "extra": 2,
+        "missed": 0
+      },
+      {
+        "route": "0005",
+        "kind": "cyclist",
+        "frames": 154,
+        "refs": 154,
+        "hit": 154,
+        "boxes": 172,
+        "windows": 1,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "pedestrian",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 10,
+        "windows": 0,
+        "extra": 2,
+        "missed": 0
+      },
+      {
+        "route": "0013",
+        "kind": "cyclist",
+        "frames": 144,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "pedestrian",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 199,
+        "windows": 0,
+        "extra": 6,
+        "missed": 0
+      },
+      {
+        "route": "0018",
+        "kind": "cyclist",
+        "frames": 270,
+        "refs": 0,
+        "hit": 0,
+        "boxes": 0,
+        "windows": 0,
+        "extra": 0,
+        "missed": 0
+      },
+      {
+        "route": "0056",
+        "kind": "pedestrian",
+        "frames": 294,
+        "refs": 27,
+        "hit": 23,
+        "boxes": 97,
+        "windows": 2,
+        "extra": 4,
+        "missed": 1
+      },
+      {
+        "route": "0056",
+        "kind": "cyclist",
+        "frames": 294,
+        "refs": 11,
+        "hit": 5,
+        "boxes": 5,
+        "windows": 1,
+        "extra": 0,
+        "missed": 0
+      }
+    ]
+  },
+  "beacons": {
+    "standard": {
+      "matched": 20,
+      "refs": 96,
+      "extra": 23,
+      "lost": 0
+    },
+    "dual": {
+      "matched": 36,
+      "refs": 96,
+      "extra": 20,
+      "lost": 2
+    }
+  },
+  "replay": {
+    "solo": {
+      "frames": 3600,
+      "seconds": 59.99234,
+      "offscreen_fps": 60.008,
+      "peak_points": 1034361,
+      "matched_frames": 3600,
+      "packets": 577,
+      "packets_with_result": 577,
+      "jobs": 579,
+      "late": 16,
+      "longest_gap_ms": 37.901,
+      "worst_lateness_ms": 28.354,
+      "worker_p95_ms": 46.455,
+      "images": 0
+    },
+    "replay": {
+      "frames": 3600,
+      "seconds": 59.99114,
+      "offscreen_fps": 60.009,
+      "peak_points": 1034361,
+      "matched_frames": 3598,
+      "packets": 577,
+      "packets_with_result": 577,
+      "jobs": 579,
+      "late": 37,
+      "longest_gap_ms": 81.269,
+      "worst_lateness_ms": 64.247,
+      "worker_p95_ms": 46.83,
+      "images": 283
+    },
+    "steady": {
+      "frames": 3600,
+      "seconds": 59.99116,
+      "offscreen_fps": 60.009,
+      "peak_points": 1034361,
+      "matched_frames": 3600,
+      "packets": 577,
+      "packets_with_result": 577,
+      "jobs": 579,
+      "late": 25,
+      "longest_gap_ms": 52.984,
+      "worst_lateness_ms": 60.613,
+      "worker_p95_ms": 44.8,
+      "images": 143
+    }
+  },
+  "human_savings": null,
+  "presented_fps": null,
+  "closure_accuracy": null
+}

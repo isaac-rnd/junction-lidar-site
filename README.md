@@ -1,5 +1,7 @@
 # Junction LiDAR site
 
+Version 0.20.0 compares ten-million-event synthetic queries, two input resolutions with an optional size filter, and three replay schedules. The public page includes aggregate research results only. The desktop workspace retains private searches and accepted collections locally.
+
 Version 0.19.0 adds recording coverage, grouped alert counts, projected center matches, search speed and two GPU workloads. The interactive results use the reviewed aggregate summary in src/release19.json. The two additional drives use a camera-only evaluation with projected labels. Keep it separate from the earlier synchronized tests.
 
 [Open the public site](https://isaac-rnd.github.io/junction-lidar-site/)

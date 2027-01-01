@@ -3,6 +3,7 @@ import {createRoot} from 'react-dom/client'
 import {ArrowRight,ArrowUpRight,BookOpen,Play,Pause,CarFront,PersonStanding,Bike,TrafficCone,ScanLine,ChevronDown,Menu,X} from 'lucide-react'
 import {scenes,renderCloud,point,actor,distance} from './cloud.js'
 import {Corridor} from './Corridor.jsx'
+import {Enterprise} from './Enterprise.jsx'
 import {Reliability} from './Reliability.jsx'
 import {Alerts} from './Alerts.jsx'
 import {Regression} from './Regression.jsx'
@@ -48,9 +49,9 @@ function Replay(){
  return <><main className="wrap">
   <div className="hero">
    <div className="intro">
-    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.19.0</div>
+    <div className="eyebrow"><b/> ADAS SCENARIO MINING &nbsp; / &nbsp; v0.20.0</div>
     <h1>Find rare events.<br/><em>Review by clip.</em></h1>
-    <p>Find work zones with pedestrians or cyclists. Match clips across drives using camera images, LiDAR geometry and text. Track equipment across frames and see which scenarios a model update missed.</p>
+    <p>Find work zones with pedestrians or cyclists. Match clips across drives using camera images, LiDAR geometry and text. Save repeatable searches and freeze reviewed clips for the next model comparison.</p>
     <div className="actions"><button className="primary" onClick={start}>Play scene <ArrowRight/></button><a href="#queue"><BookOpen/> Try a search</a></div>
    </div>
    <div className="visual" id="demo">
@@ -163,7 +164,7 @@ const questions=['Identify one costly review task and a baseline time.','Confirm
 function Pilot(){
  const [checked,set]=useState({})
  const count=Object.values(checked).filter(Boolean).length
- const brief=['Junction LiDAR 0.19.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
+ const brief=['Junction LiDAR 0.20.0 | Offline ADAS pilot','Team and owner _______________________','Target scenario _______________________','Recording format and duration _______________________','Review workstation _______________________','',
  ...questions.map((q,i)=>(checked[i]?'[x] ':'[ ] ')+q),'','Review budget ______   Per drive cap ______','Verified distinct encounters per reviewer-hour ______','Precision at budget ______   Extra proposals per hour ______','Baseline minutes per verified clip ______','Target minutes per verified clip ______','Held-out reference positives ______','True positives ______   False positives ______   Missed positives ______','Clear-road duration ______   Non-blocking works ______','Independent reviewer ______   Assisted reviewer ______','Lane width ______ m   Sensor offset ______ m','Timestamp tolerance ______ ms','Delivery and deletion date ______','','Scope • Recorded data for offline review only. Confirm calibration before enabling sensor fusion. Keep customer data on the agreed workstation.'].join('\r\n')
  return <section className="wrap pilot" id="pilot"><div>
   <div className="eyebrow"><b/> Commercial pilot &nbsp; / &nbsp; Windows</div>
@@ -191,6 +192,7 @@ function WorkzoneScores(){
  <p>“Extra” includes unclassified regions, barriers without corresponding labels and class errors. These selected images cannot establish a clear-road false-alarm rate. Barrier types and lane closures still need independently labeled sequences.</p></>
 }
 const topics=[
+ ['Build a regression collection · v0.20.0',<><p>In Studio, open Find rare events. Set the encounter, review budget and per-drive cap. Under Saved searches and regression collections, give the filters a name and choose Save search. Reopen it to run against the latest library.</p><p>Review the required markers, including the linked road user where applicable. Use a separate name and choose Freeze accepted. Open the collection to inspect its coverage or download the original manifest. If a report has changed, verify the source before replay.</p></>],
  ['Check coverage · v0.19.0',<><p>In Studio, open Find rare events and expand Review repeated and isolated alerts. Choose Tracked equipment with road user to see camera observations shared by a pedestrian or cyclist and a persistent equipment track. Check the clip before calling it a lane closure.</p><p>Under Pilot dashboard, choose Compare regression trends. Open numbered paired reports that share the same labels and tolerance. Check the missed windows on each drive, including those missed by both models.</p></>],
  ['Search by example · v0.18.0',<><p>In the desktop demo, open Find rare events. Choose Match scene next to a clip. Studio builds a local index in the background and reuses unchanged drives on the next refresh. Add a phrase such as “a person riding a bicycle” to replace the text part of the example. Compare the same search using a single sensor or all three signals.</p>
  <p>The combined score uses 35% camera, 30% LiDAR and 35% text. Text is compared with machine descriptions. Camera and LiDAR compare the example with each candidate. A high score can reflect road shape or lighting. Inspect the synchronized clip before accepting any proposal.</p>
@@ -276,7 +278,7 @@ function RunChart(){
 function App(){
  return <><Header/><Replay/>
   <section className="wrap" id="benchmarks">
-   <Reliability/><Alerts/><Regression/><Intelligence/><Findings/><Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
+   <Enterprise/><Reliability/><Alerts/><Regression/><Intelligence/><Findings/><Evidence/><div className="eyebrow"><b/> Previous replay test &nbsp; / &nbsp; v0.13.0</div>
    <h2>30 minutes of 1080p replay.</h2>
    <div className="grid stats">{[[trial.submission_fps.toFixed(2)+' FPS','submitted by the application'],[ms(trial.request_to_ready_ms[1]),'p95 time to a live result'],[ms(partial.request_to_display_ms[1]),'p95 to display on the foreground subset']].map(([n,label])=><div key={n}><strong>{n}</strong>{label}</div>)}</div>
    <p className="note"><strong>Uninterrupted 60 FPS was not verified.</strong> The viewer was inactive for {(trial.inactive_seconds/60).toFixed(1)} minutes. The Windows display check returned {trial.display}. The application submitted {number(trial.submissions)} frames on the Vega 8, including {number(trial.ready)} with a matching live result from the RX 560X. {trial.minutes_fully_active} of 30 minutes had uninterrupted foreground focus.</p>
