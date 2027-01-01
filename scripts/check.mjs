@@ -55,3 +55,13 @@ for(const g of sets)for(const name of ['Expanded','Dual']){
 assert.equal(compareModel(sets[0],'Dual').gained,18)
 for(const term of ['v0.17.0','Which detections changed','71.28','3,598','31.5 ms'])assert.ok(bundle.includes(term),term)
 console.log('v0.17 plain English example, paired model changes and measurements verified')
+import {profiles,alertCounts} from '../src/alerts.js'
+for(const profile of profiles)for(const type of [0,1,2]){
+ const r=alertCounts(profile,type)
+ assert.equal(r.merged+r.isolated,r.before-r.after)
+ assert.equal(r.matched,[6,4,2][type])
+}
+assert.equal(alertCounts(profiles[0],0).change,39)
+assert.equal(alertCounts(profiles[1],0).change,55)
+for(const term of ['v0.18.0','5.37 s','28.13','How many alerts need review'])assert.ok(bundle.includes(term),term)
+console.log('v0.18 temporal groups, isolated alerts and published results verified')

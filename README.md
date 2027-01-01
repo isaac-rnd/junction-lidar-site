@@ -6,6 +6,10 @@ This repository contains the React product page, synthetic playback and field gu
 
 ## Current release
 
+v0.18.0 adds a [temporal review dashboard](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks) with input and class controls. It compares the same six KITTI presence windows before and after grouping. A separate million-event test used generated camera, geometry and text vectors. No study of human savings was performed. The desktop guide covers incremental indexing and model checks.
+
+## v0.17.0
+
 v0.17.0 adds a [paired beacon comparison](https://isaac-rnd.github.io/junction-lidar-site/#benchmarks), a plain English search example, the million-vector benchmark, paired temporal alerts and three one-minute offscreen checks. The site reports research aggregates and runs the synthetic queue locally. The desktop workflow accepts paired pilot reports. The site accepts no customer data.
 
 ## Previous release

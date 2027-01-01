@@ -201,6 +201,18 @@ nav{gap:clamp(17px,2.4vw,39px)}
 .research15 .auditTable td:first-child{padding-right:16px}
 @media(max-width:560px){.sceneSearch>div:first-of-type>button{justify-content:center;width:100%}.sceneSearch input{padding-inline:10px}.suggestions button{font-size:12px;padding:9px}}
 .discovery16>p{max-width:940px}
+.plot18{padding:0!important;margin:0!important}
+.report18 .legend18,.report18 .bar18{display:flex;align-items:center;gap:15px}
+.report18 .legend18{flex-wrap:wrap;font-size:13px;margin:14px 0 24px;color:#d3e1e6}
+.legend18 span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--mint)}
+.legend18 span+span:before{background:#ffb58d}
+.bar18{margin:12px 0;font-size:14px}
+.bar18>b{width:74px;font-weight:500;color:#d2e1e4}
+.bar18>div{display:flex;flex:1;overflow:hidden;border-radius:5px;background:#233845}
+.bar18 span{display:flex;justify-content:center;align-items:center;height:38px;color:#071820;background:var(--mint);font-weight:800}
+.bar18 span+span{background:#ffb58d}
+.bar18 strong{min-width:26px;text-align:right}
+@media(max-width:600px){.report18 .bar18{gap:6px;font-size:12px}.bar18>b{width:53px}.bar18 strong{min-width:16px}.bar18 span{min-width:17px}.report18 .legend18{gap:9px;font-size:12px}}
 .choices17,.notes17{display:grid;grid-template-columns:1.55fr 1fr;gap:22px}
 .choices17 small{display:block;letter-spacing:.08em;text-transform:uppercase;color:#b7cdd3;font:12px 'IBM Plex Mono',monospace;margin-bottom:10px}
 .comparison17{--lost:#ff997c;--gained:#73f5ca;--kept:#8ec9ff;--missed:#95aaba}
